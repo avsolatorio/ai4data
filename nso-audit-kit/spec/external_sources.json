@@ -1,0 +1,165 @@
+{
+ "spec_version": "1.1",
+ "sources": [
+  {
+   "id": "spi",
+   "name": "Statistical Performance Indicators (World Bank)",
+   "what": "Overall score and five pillars, 2016 to 2024, yearly.",
+   "indicators": {
+    "overall": "IQ.SPI.OVRL",
+    "pillars": [
+     "IQ.SPI.PIL1",
+     "IQ.SPI.PIL2",
+     "IQ.SPI.PIL3",
+     "IQ.SPI.PIL4",
+     "IQ.SPI.PIL5"
+    ]
+   },
+   "routes": [
+    {
+     "order": 1,
+     "route": "World Bank API",
+     "how": "https://api.worldbank.org/v2/country/{ISO3};{PEERS}/indicator/IQ.SPI.OVRL?format=json&per_page=500&date=2016:2030",
+     "provenance": "primary",
+     "retrieved_via": "api"
+    },
+    {
+     "order": 2,
+     "route": "SPI GitHub repository (World Bank), 03_output_data/SPI_index.csv",
+     "how": "tools/fetch_external.py spi --iso3 {ISO3} --peers {PEERS}",
+     "provenance": "primary",
+     "retrieved_via": "bulk_file",
+     "note": "Columns SPI.INDEX and SPI.INDEX.PIL1 to PIL5, one row per country and year. Reachable from the sandbox on 16 Dec 2026 when the API was not."
+    },
+    {
+     "order": 3,
+     "route": "WDI copy in the IHSN NADA training catalog (NADA Training MCP connector, series IQ.SPI.OVRL)",
+     "provenance": "secondary",
+     "retrieved_via": "api"
+    },
+    {
+     "order": 4,
+     "route": "The office's own strategy or annual report citing SPI",
+     "provenance": "cited_by_nso",
+     "retrieved_via": "nso_document"
+    }
+   ],
+   "caveats": "CC BY 4.0. Lags about a year. Pillars 2 and 5 map best to Pillar II."
+  },
+  {
+   "id": "odin",
+   "name": "Open Data Inventory (Open Data Watch)",
+   "what": "Coverage and openness across 22 categories; every second year (2024/25 is the latest).",
+   "routes": [
+    {
+     "order": 1,
+     "route": "ODIN bulk download or country profile",
+     "how": "odin.opendatawatch.com (country pages need JavaScript; use a headless browser or the bulk file)",
+     "provenance": "primary",
+     "retrieved_via": "bulk_file"
+    },
+    {
+     "order": 2,
+     "route": "Open Data Watch news and blog posts on the edition",
+     "provenance": "secondary",
+     "retrieved_via": "web_search"
+    },
+    {
+     "order": 3,
+     "route": "The office's own citation of ODIN",
+     "provenance": "cited_by_nso",
+     "retrieved_via": "nso_document",
+     "note": "Check the edition: offices often cite an older one."
+    },
+    {
+     "order": 4,
+     "route": "National or regional news reports of the score",
+     "provenance": "secondary",
+     "retrieved_via": "web_search"
+    }
+   ],
+   "caveats": "The ODIN site did not load its data in the cloud browser for any of the four hand-run audits. Record not_retrieved rather than guess."
+  },
+  {
+   "id": "imf",
+   "name": "IMF data standards (e-GDDS, SDDS, SDDS Plus)",
+   "what": "Which standard the country follows and whether its National Summary Data Page is live.",
+   "routes": [
+    {
+     "order": 1,
+     "route": "IMF Dissemination Standards Bulletin Board country page (dsbb.imf.org)",
+     "provenance": "primary",
+     "retrieved_via": "live"
+    },
+    {
+     "order": 2,
+     "route": "IMF press release on subscription",
+     "provenance": "primary",
+     "retrieved_via": "web_search"
+    },
+    {
+     "order": 3,
+     "route": "Central bank or office NSDP page",
+     "provenance": "secondary",
+     "retrieved_via": "live"
+    }
+   ]
+  },
+  {
+   "id": "paris21",
+   "name": "NSDS status, SDG 17.18.3",
+   "what": "Whether the national statistics plan is funded and under implementation.",
+   "routes": [
+    {
+     "order": 1,
+     "route": "UN SDG API series SG_STT_NSDSFND",
+     "how": "https://unstats.un.org/sdgapi/v1/sdg/Series/Data?seriesCode=SG_STT_NSDSFND&areaCode={M49}",
+     "provenance": "primary",
+     "retrieved_via": "api"
+    },
+    {
+     "order": 2,
+     "route": "PARIS21 NSDS status page",
+     "provenance": "primary",
+     "retrieved_via": "live"
+    },
+    {
+     "order": 3,
+     "route": "The office's own published SPEED (AI Readiness SPEEDometer) self-assessment: radar, action brief or pillar scores",
+     "how": "Site search and one web search for '<office> SPEED AI readiness' or '<office> AI readiness self-assessment'. Record as source paris21_speed, indicator 'SPEED overall' (10 to 50) or per pillar (2 to 10), with the year.",
+     "provenance": "cited_by_nso",
+     "retrieved_via": "nso_document",
+     "note": "Added in kit 1.1. Self-assessed by the office; usually not published. Its pillar scores can be set beside the crosswalk view (tools/crosswalk.py <profile> --framework speed)."
+    }
+   ],
+   "caveats": "Self-reported to PARIS21. SPEED results, where published, are the office's own scores."
+  },
+  {
+   "id": "gdb",
+   "name": "Global Data Barometer, 2nd edition (May 2025)",
+   "routes": [
+    {
+     "order": 1,
+     "route": "Zenodo record 15427509",
+     "provenance": "primary",
+     "retrieved_via": "bulk_file"
+    }
+   ],
+   "caveats": "CC BY 4.0. Country coverage varies."
+  },
+  {
+   "id": "oxford_insights",
+   "name": "Government AI Readiness Index (Oxford Insights)",
+   "routes": [
+    {
+     "order": 1,
+     "route": "Published report and data download",
+     "provenance": "primary",
+     "retrieved_via": "bulk_file"
+    }
+   ],
+   "caveats": "Licence to confirm before reuse. National context only."
+  }
+ ],
+ "staleness_rule": "A score whose year is more than two years before the audit year is stale (stale: true) and gets low confidence."
+}

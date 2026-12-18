@@ -1,0 +1,51 @@
+{
+ "spec_version": "1.0",
+ "note": "AI4Data operational playbook support components. Component 0 means no packaged support: raise at the mission.",
+ "offers": [
+  {
+   "component": 0,
+   "name": "Mission discussion",
+   "offer": "Raise with the office during the mission; no packaged support yet."
+  },
+  {
+   "component": 1,
+   "name": "AI-readiness assessment",
+   "offer": "Full assessment with the office across both pillars."
+  },
+  {
+   "component": 2,
+   "name": "Deep-dive implementation assessment",
+   "offer": "Detailed review of one platform or process, with a costed fix plan."
+  },
+  {
+   "component": 3,
+   "name": "Pre-mission assessment of public data assets",
+   "offer": "This audit, re-run after changes to show progress."
+  },
+  {
+   "component": 4,
+   "name": "Implementation recommendation plan",
+   "offer": "A sequenced plan the office and the Bank team agree on."
+  },
+  {
+   "component": 5,
+   "name": "Development plan and staff training",
+   "offer": "Training on data modeling and metadata curation, with the Metadata Reviewer agents."
+  },
+  {
+   "component": 6,
+   "name": "Presentation of findings",
+   "offer": "A demo of findings on the office's own data for management."
+  },
+  {
+   "component": 7,
+   "name": "Support for tool implementation",
+   "offer": "Set up or upgrade NADA and the Metadata Editor, including the NADA API and MCP server."
+  },
+  {
+   "component": 8,
+   "name": "Advice on AI methods",
+   "offer": "Advice on semantic search, AI answer evaluation and grounding for offices not adopting NADA."
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "spec_version": "1.0",
+ "check_status": {
+  "pass": "Pass",
+  "partial": "Partial",
+  "fail": "Fail",
+  "could_not_check": "Could not check",
+  "not_applicable": "Not applicable",
+  "not_run": "Not run yet (draft profiles only; the validator rejects it in a final profile)"
+ },
+ "confidence": {
+  "high": "A machine check with a stored response, or a direct quote from the office's own current page.",
+  "medium": "A language-model reading confirmed by a second pass, or an external score less than two years old.",
+  "low": "An inference, a page read from a stored copy, a page that only partly loaded, or an external score more than two years old."
+ },
+ "method": {
+  "M": "machine measurement",
+  "L": "language model extracts or classifies and a second pass checks it",
+  "H": "staff confirm before it goes in the report"
+ },
+ "portal_roles": {
+  "main_site": "Main website",
+  "microdata_catalog": "Microdata catalog",
+  "indicator_platform": "Indicator platform",
+  "sdmx_service": "SDMX service",
+  "sdg_portal": "SDG portal",
+  "gis": "Geospatial",
+  "dashboard": "Dashboard",
+  "release_calendar": "Release calendar",
+  "publications": "Publications",
+  "nsdp": "National Summary Data Page",
+  "open_data_portal": "Open data portal",
+  "api_docs": "API documentation",
+  "mcp_server": "AI access (MCP)",
+  "other": "Other"
+ },
+ "portal_status": {
+  "ok": "Works",
+  "partial": "Works in part",
+  "empty": "Empty",
+  "error": "Error",
+  "unreachable": "Not reachable",
+  "js_only": "Needs JavaScript",
+  "not_checked": "Not checked",
+  "robots_blocked": "Blocked by robots.txt"
+ },
+ "retrieved_via": {
+  "live": "Read live",
+  "cached_copy": "Stored copy",
+  "api": "API",
+  "bulk_file": "Bulk file",
+  "headless_browser": "Headless browser",
+  "manual": "Read by hand",
+  "nso_document": "Office document",
+  "web_search": "Web search"
+ },
+ "evidence_type": [
+  "page",
+  "measurement",
+  "api_response",
+  "document",
+  "article",
+  "file",
+  "score"
+ ],
+ "finding_kind": {
+  "strength": "What the office does well",
+  "gap": "Something missing that blocks reuse or AI access",
+  "risk": "A condition that puts access or delivery at risk",
+  "inconsistency": "Values, labels or terms that disagree or are stale"
+ },
+ "severity": {
+  "high": "Blocks machine or AI access to headline data, puts the main data platform at risk, or limits every kind of support (for example a capacity crisis).",
+  "medium": "Limits reuse or discovery, but a workaround exists.",
+  "low": "A quick fix or a cosmetic issue.",
+  "none": "A strength."
+ },
+ "verification": [
+  "verified",
+  "partly verified",
+  "unverified",
+  "inferred"
+ ],
+ "effort": {
+  "quick_fix": "Days of work, no new system",
+  "project": "Weeks to months, may need a new system or support",
+  "programme": "Multi-year change"
+ },
+ "score_provenance": {
+  "primary": "From the source",
+  "cited_by_nso": "Cited by the office",
+  "secondary": "Reported by a third party",
+  "not_retrieved": "Not retrieved"
+ },
+ "review_status": {
+  "draft": "Not reviewed",
+  "in_review": "Staff review under way",
+  "approved": "Approved by staff"
+ },
+ "finding_review_status": [
+  "pending",
+  "accepted",
+  "edited",
+  "rejected"
+ ],
+ "audit_mode": {
+  "findings_only": "Findings and offers only, no maturity levels (default until maturity levels are agreed)",
+  "levels": "Provisional A to D levels for Pillar II; needs the framework's level descriptions in spec/levels.json"
+ },
+ "ai_user_agents": [
+  "GPTBot",
+  "ChatGPT-User",
+  "OAI-SearchBot",
+  "ClaudeBot",
+  "Claude-User",
+  "Claude-SearchBot",
+  "anthropic-ai",
+  "CCBot",
+  "Google-Extended",
+  "PerplexityBot",
+  "Perplexity-User",
+  "Bytespider",
+  "Applebot-Extended",
+  "Meta-ExternalAgent",
+  "cohere-ai",
+  "Amazonbot"
+ ],
+ "eol_software_markers": {
+  "NADA 4.x": "NADA versions before 5 are end of life",
+  "Nesstar": "Nesstar was discontinued",
+  "DevInfo": "DevInfo is no longer maintained",
+  "PHP/5": "PHP 5 is end of life",
+  "PHP/7": "PHP 7 is end of life"
+ }
+}

@@ -1,0 +1,442 @@
+{
+ "spec_version": "1.2",
+ "note": "Questions for what the readiness frameworks assess but a desk audit cannot see. Stage 4 picks those that fit the office's findings (4 to 12 in total, rule 8), rewords them for the office, and records them with Profile.add_question, citing the related checks or findings. Bank ids are not profile ids.",
+ "questions": [
+  {
+   "id": "MQ01",
+   "dimension": "1.1",
+   "question": "Who reviews a new AI or new-data project before it starts, and on what criteria? Could we see the terms of reference and a recent decision?",
+   "why": "Whether a governance body works cannot be seen on a website.",
+   "sources": [
+    "SPEED P.4",
+    "SPEED P.5",
+    "CCSA R.13",
+    "CCSA R.14"
+   ],
+   "related_checks": [
+    "S8"
+   ],
+   "ai4data": [
+    "cb-govern"
+   ]
+  },
+  {
+   "id": "MQ02",
+   "dimension": "1.1",
+   "question": "Do you keep an internal list of the AI and machine-learning models in use, with an owner and a review date for each?",
+   "why": "Internal registers are rarely published; SPEED P.6 asks for one.",
+   "sources": [
+    "SPEED P.6"
+   ],
+   "related_checks": [
+    "S9"
+   ],
+   "ai4data": [
+    "cb-govern"
+   ]
+  },
+  {
+   "id": "MQ03",
+   "dimension": "1.1",
+   "question": "How is progress on the data and AI strategy tracked: who owns each milestone, and which indicators does management review?",
+   "why": "A published strategy says what is planned, not whether it is monitored.",
+   "sources": [
+    "SPEED P.3",
+    "SPEED D.4"
+   ],
+   "related_checks": [
+    "S1",
+    "S8"
+   ],
+   "ai4data": []
+  },
+  {
+   "id": "MQ04",
+   "dimension": "1.1",
+   "question": "How do you choose AI pilots, and what written case and success criteria must a pilot have before it starts?",
+   "why": "Selection and justification are internal processes.",
+   "sources": [
+    "SPEED D.1",
+    "SPEED D.2"
+   ],
+   "related_checks": [
+    "S10"
+   ],
+   "ai4data": [
+    "modern-nso"
+   ]
+  },
+  {
+   "id": "MQ05",
+   "dimension": "1.1",
+   "question": "Has any AI pilot moved into regular production? What made that possible, and what stopped the others?",
+   "why": "The desk audit can see pilots; only the office knows why they stall.",
+   "sources": [
+    "SPEED D.3"
+   ],
+   "related_checks": [
+    "S10"
+   ],
+   "ai4data": [
+    "ai4data-in-practice"
+   ]
+  },
+  {
+   "id": "MQ06",
+   "dimension": "1.1",
+   "question": "How do you measure whether AI work has improved timeliness, cost or quality?",
+   "why": "Value tracking is internal.",
+   "sources": [
+    "SPEED D.4",
+    "CCSA R.12"
+   ],
+   "related_checks": [
+    "S10",
+    "C6"
+   ],
+   "ai4data": [
+    "cb-evaluate"
+   ]
+  },
+  {
+   "id": "MQ07",
+   "dimension": "1.2",
+   "question": "Do ministries and agencies supply administrative data as the statistics law provides? Which data holders are hardest, and are the agreements kept in a register?",
+   "why": "The law can be read; whether it is respected cannot.",
+   "sources": [
+    "SPEED P.1",
+    "SPEED P.2"
+   ],
+   "related_checks": [
+    "S11"
+   ],
+   "ai4data": []
+  },
+  {
+   "id": "MQ08",
+   "dimension": "1.2",
+   "question": "Has the office reviewed what the data protection and cybersecurity laws mean for using cloud services or AI models?",
+   "why": "A published law does not show how the office applies it.",
+   "sources": [
+    "SPEED S.2"
+   ],
+   "related_checks": [
+    "S3"
+   ],
+   "ai4data": []
+  },
+  {
+   "id": "MQ09",
+   "dimension": "1.2",
+   "question": "Where may the office's data be stored and processed (in the country, in the region, in any cloud), and who decides?",
+   "why": "Data residency rules sit in contracts and internal policy.",
+   "sources": [
+    "SPEED En.8",
+    "CCSA R.25"
+   ],
+   "related_checks": [
+    "S3",
+    "S11"
+   ],
+   "ai4data": []
+  },
+  {
+   "id": "MQ10",
+   "dimension": "1.3",
+   "question": "What data and AI training do all staff get, and is there a job profile and career path for data scientists and data engineers?",
+   "why": "Training plans and HR frameworks are internal.",
+   "sources": [
+    "SPEED E.1",
+    "SPEED E.2",
+    "CCSA R.28",
+    "CCSA R.29"
+   ],
+   "related_checks": [
+    "S7"
+   ],
+   "ai4data": [
+    "modern-nso"
+   ]
+  },
+  {
+   "id": "MQ11",
+   "dimension": "1.3",
+   "question": "How do staff share code and lessons across divisions: a community of practice, shared repositories, regular showcases?",
+   "why": "Internal knowledge sharing is not public.",
+   "sources": [
+    "SPEED E.3",
+    "CCSA R.34"
+   ],
+   "related_checks": [
+    "S12",
+    "S7"
+   ],
+   "ai4data": [
+    "cb-sustain"
+   ]
+  },
+  {
+   "id": "MQ12",
+   "dimension": "1.3",
+   "question": "How does management encourage experiments that may not work, and how are innovative projects recognised?",
+   "why": "Culture can only be described by the office.",
+   "sources": [
+    "SPEED E.4"
+   ],
+   "related_checks": [
+    "S10"
+   ],
+   "ai4data": []
+  },
+  {
+   "id": "MQ13",
+   "dimension": "1.4",
+   "question": "What computing power is available for machine learning (GPUs on premises or in the cloud), and how are its costs tracked?",
+   "why": "Hardware and cloud bills are not public.",
+   "sources": [
+    "SPEED En.7",
+    "SPEED En.9",
+    "CCSA R.25"
+   ],
+   "related_checks": [
+    "S4"
+   ],
+   "ai4data": [
+    "inclusive-ai"
+   ]
+  },
+  {
+   "id": "MQ14",
+   "dimension": "1.4",
+   "question": "Is there a tested backup and disaster recovery plan that covers the data portals and any AI services? When was it last tested?",
+   "why": "The desk audit sees uptime and https, not recovery plans.",
+   "sources": [
+    "SPEED En.5",
+    "SPEED En.10"
+   ],
+   "related_checks": [
+    "S4"
+   ],
+   "ai4data": [
+    "cb-sustain"
+   ]
+  },
+  {
+   "id": "MQ15",
+   "dimension": "1.4",
+   "question": "Is there a sandbox or staging environment where staff can try models on non-sensitive data?",
+   "why": "Internal environments are not visible.",
+   "sources": [
+    "CCSA R.26"
+   ],
+   "related_checks": [
+    "S4"
+   ],
+   "ai4data": []
+  },
+  {
+   "id": "MQ16",
+   "dimension": "1.5",
+   "question": "How are software, cloud and data services bought, and can the procurement rules handle open-source tools and pay-per-use cloud?",
+   "why": "Procurement rules decide which tools are possible.",
+   "sources": [
+    "SPEED S.4",
+    "CCSA R.27",
+    "CCSA R.39"
+   ],
+   "related_checks": [
+    "S5",
+    "S12"
+   ],
+   "ai4data": []
+  },
+  {
+   "id": "MQ17",
+   "dimension": "1.6",
+   "question": "Which partnerships with universities, private firms, search engines or AI companies exist or are planned for data or AI work?",
+   "why": "Partners named on the website are only part of the picture.",
+   "sources": [
+    "SPEED S.3",
+    "CCSA R.33",
+    "CCSA R.37"
+   ],
+   "related_checks": [
+    "S6",
+    "S12"
+   ],
+   "ai4data": []
+  },
+  {
+   "id": "MQ18",
+   "dimension": "2.2",
+   "question": "Which validation and anomaly checks run automatically in production, and does a person review every flag?",
+   "why": "Production checks are internal; the desk audit sees only their results.",
+   "sources": [
+    "SPEED En.3",
+    "CCSA R.7",
+    "CCSA R.9",
+    "CCSA R.10"
+   ],
+   "related_checks": [
+    "Q3",
+    "Q5"
+   ],
+   "ai4data": [
+    "anomaly-detection"
+   ]
+  },
+  {
+   "id": "MQ19",
+   "dimension": "2.2",
+   "question": "Could you reproduce a figure from an earlier release: are the data, code and processing steps versioned?",
+   "why": "Public change logs do not show internal lineage.",
+   "sources": [
+    "SPEED En.4",
+    "CCSA R.4"
+   ],
+   "related_checks": [
+    "Q6"
+   ],
+   "ai4data": [
+    "cb-trust"
+   ]
+  },
+  {
+   "id": "MQ20",
+   "dimension": "2.1",
+   "question": "Who owns each flagship dataset and its metadata, and what quality criteria must a metadata record meet before release?",
+   "why": "Stewardship is an internal assignment.",
+   "sources": [
+    "SPEED En.1",
+    "CCSA R.5"
+   ],
+   "related_checks": [
+    "M2",
+    "M3"
+   ],
+   "ai4data": [
+    "metadata-reviewer"
+   ]
+  },
+  {
+   "id": "MQ21",
+   "dimension": "2.3",
+   "question": "Which usage figures do you collect (downloads, API calls, traffic from AI assistants), and who looks at them?",
+   "why": "Logs are internal even when counts are published.",
+   "sources": [
+    "SPEED D.4",
+    "CCSA R.38"
+   ],
+   "related_checks": [
+    "C6"
+   ],
+   "ai4data": [
+    "cb-monitor-use",
+    "data-use"
+   ]
+  },
+  {
+   "id": "MQ22",
+   "dimension": "2.5",
+   "question": "Have you been in contact with search engines or AI assistant providers about how they use and cite your statistics?",
+   "why": "Agreements with aggregators and AI providers are not public.",
+   "sources": [
+    "CCSA R.35",
+    "CCSA R.37"
+   ],
+   "related_checks": [
+    "G2",
+    "G3"
+   ],
+   "ai4data": [
+    "cb-monitor-use"
+   ]
+  },
+  {
+   "id": "MQ23",
+   "dimension": "2.6",
+   "question": "Do agreements with organisations that republish your data require attribution and a link back to the source?",
+   "why": "Redistribution terms sit in agreements.",
+   "sources": [
+    "CCSA R.35"
+   ],
+   "related_checks": [
+    "L1"
+   ],
+   "ai4data": [
+    "cb-trust"
+   ]
+  },
+  {
+   "id": "MQ24",
+   "dimension": "2.3",
+   "question": "In which languages do people search your catalog and data portal, and do you store titles, keywords or descriptions in the national languages? Is multilingual search (translated metadata or cross-language search) planned?",
+   "why": "A desk test shows whether local-language search works today, not which languages users need or what the office plans.",
+   "sources": [
+    "SPEED En.6",
+    "CCSA R.19",
+    "AI4Data AI-ready data: Inclusive"
+   ],
+   "related_checks": [
+    "C7",
+    "C5"
+   ],
+   "ai4data": [
+    "inclusive-ai",
+    "cb-ask"
+   ]
+  },
+  {
+   "id": "MQ25",
+   "dimension": "2.2",
+   "question": "Which indicators could you publish by sex, age, disability or district that you do not publish today, and what stops you: sample size, confidentiality rules, processing time or the dissemination platform?",
+   "why": "The desk audit sees which breakdowns are published, not which ones the office holds or why the others are missing.",
+   "sources": [
+    "SDG 17.18.1",
+    "AI4Data AI-ready data: Inclusive"
+   ],
+   "related_checks": [
+    "Q7"
+   ],
+   "ai4data": [
+    "ai-ready-data",
+    "inclusive-ai"
+   ]
+  },
+  {
+   "id": "MQ26",
+   "dimension": "2.1",
+   "question": "Who maintains the official administrative boundaries and area codes, how are boundary changes between censuses handled in the data, and can the boundaries be published under an open licence?",
+   "why": "Ownership, change history and licensing of boundaries are rarely written down on a website.",
+   "sources": [
+    "CCSA R.2",
+    "CCSA R.10"
+   ],
+   "related_checks": [
+    "M5"
+   ],
+   "ai4data": [
+    "cb-standards"
+   ]
+  },
+  {
+   "id": "MQ27",
+   "dimension": "1.4",
+   "question": "What do you know about how people reach your website: share of visits from phones, from slow connections, from screen readers? Has the site been tested for accessibility or for low-bandwidth use?",
+   "why": "Usage analytics and past accessibility testing sit with the office's web team, not on the site.",
+   "sources": [
+    "WCAG 2.1",
+    "AI4Data AI-ready data: Inclusive"
+   ],
+   "related_checks": [
+    "S13",
+    "S14",
+    "C6"
+   ],
+   "ai4data": [
+    "inclusive-ai",
+    "cb-monitor-use"
+   ]
+  }
+ ]
+}

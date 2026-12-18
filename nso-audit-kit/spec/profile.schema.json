@@ -1,0 +1,909 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ai4data.local/audit-kit/profile.schema.json",
+ "title": "Pre-mission NSO audit evidence profile",
+ "description": "One audit of one national statistical office. The report page is built from this file only. Accepts either the bare profile or a bundle {profile, dimensions, offers, builder, sha} as written by tools/build.py.",
+ "type": "object",
+ "$defs": {
+  "profile": {
+   "type": "object",
+   "required": [
+    "profile_version",
+    "audit",
+    "nso",
+    "estate",
+    "evidence",
+    "checks",
+    "findings",
+    "dimension_summaries",
+    "external_scores",
+    "mission_questions",
+    "unverified",
+    "coverage"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "profile_version": {
+     "type": "string"
+    },
+    "audit": {
+     "type": "object",
+     "required": [
+      "id",
+      "started_at",
+      "agent_version",
+      "mode",
+      "review_status",
+      "headline",
+      "lede"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Z]{3}-\\d{8}(-[0-9a-z]+)?$",
+       "description": "ISO3-YYYYMMDD, with an optional run suffix such as -r2"
+      },
+      "started_at": {
+       "type": "string",
+       "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?Z$"
+      },
+      "finished_at": {
+       "type": "string",
+       "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?Z$"
+      },
+      "agent_version": {
+       "type": "string"
+      },
+      "kit_version": {
+       "type": "string"
+      },
+      "mode": {
+       "enum": [
+        "findings_only",
+        "levels"
+       ]
+      },
+      "review_status": {
+       "enum": [
+        "draft",
+        "in_review",
+        "approved"
+       ]
+      },
+      "operator": {
+       "type": "string"
+      },
+      "approved_at": {
+       "type": "string"
+      },
+      "headline": {
+       "type": "string",
+       "minLength": 10,
+       "maxLength": 160
+      },
+      "lede": {
+       "type": "string",
+       "minLength": 20,
+       "maxLength": 700
+      },
+      "notes": {
+       "type": "string"
+      },
+      "network_limits": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "nso": {
+     "type": "object",
+     "required": [
+      "name",
+      "country",
+      "iso3",
+      "main_url"
+     ],
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "short_name": {
+       "type": "string"
+      },
+      "country": {
+       "type": "string"
+      },
+      "iso3": {
+       "type": "string",
+       "pattern": "^[A-Z]{3}$"
+      },
+      "m49": {
+       "type": "string"
+      },
+      "region": {
+       "type": "string"
+      },
+      "languages": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "main_url": {
+       "type": "string",
+       "pattern": "^https?://"
+      },
+      "peer_iso3": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$"
+       }
+      }
+     }
+    },
+    "estate": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/portal"
+     }
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/evidence"
+     }
+    },
+    "checks": {
+     "type": "array",
+     "minItems": 27,
+     "maxItems": 41,
+     "description": "27 checks for kit 1.0 profiles, 36 for kit 1.1, 41 from kit 1.2; tools/validate.py checks the exact set for audit.kit_version",
+     "items": {
+      "$ref": "#/$defs/check"
+     }
+    },
+    "findings": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/finding"
+     }
+    },
+    "dimension_summaries": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "dimension",
+       "headline",
+       "desk_visible",
+       "confidence",
+       "counts"
+      ],
+      "properties": {
+       "dimension": {
+        "type": "string",
+        "enum": [
+         "1.1",
+         "1.2",
+         "1.3",
+         "1.4",
+         "1.5",
+         "1.6",
+         "2.1",
+         "2.2",
+         "2.3",
+         "2.4",
+         "2.5",
+         "2.6"
+        ]
+       },
+       "headline": {
+        "type": "string"
+       },
+       "desk_visible": {
+        "enum": [
+         "full",
+         "partial",
+         "signals_only"
+        ]
+       },
+       "confidence": {
+        "type": "string",
+        "enum": [
+         "high",
+         "medium",
+         "low"
+        ]
+       },
+       "level": {
+        "enum": [
+         "A",
+         "B",
+         "C",
+         "D",
+         null
+        ]
+       },
+       "counts": {
+        "type": "object",
+        "required": [
+         "pass",
+         "partial",
+         "fail",
+         "could_not_check"
+        ],
+        "additionalProperties": {
+         "type": "integer",
+         "minimum": 0
+        }
+       }
+      }
+     }
+    },
+    "external_scores": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/score"
+     }
+    },
+    "mission_questions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "dimension",
+       "question"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^Q\\d+$"
+       },
+       "dimension": {
+        "type": "string",
+        "enum": [
+         "1.1",
+         "1.2",
+         "1.3",
+         "1.4",
+         "1.5",
+         "1.6",
+         "2.1",
+         "2.2",
+         "2.3",
+         "2.4",
+         "2.5",
+         "2.6"
+        ]
+       },
+       "question": {
+        "type": "string"
+       },
+       "why": {
+        "type": "string"
+       },
+       "related_ids": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^(F|C|M|Q|A|G|L|S|E)\\d+$"
+        }
+       }
+      }
+     }
+    },
+    "unverified": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "item",
+       "reason"
+      ],
+      "properties": {
+       "item": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       },
+       "next_step": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "coverage": {
+     "type": "object",
+     "properties": {
+      "pages_fetched": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "portals_found": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "checks_run": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "checks_could_not_check": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "external_sources_pulled": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    }
+   }
+  },
+  "portal": {
+   "type": "object",
+   "required": [
+    "id",
+    "role",
+    "url",
+    "status"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^P\\d+$"
+    },
+    "role": {
+     "enum": [
+      "main_site",
+      "microdata_catalog",
+      "indicator_platform",
+      "sdmx_service",
+      "sdg_portal",
+      "gis",
+      "dashboard",
+      "release_calendar",
+      "publications",
+      "nsdp",
+      "open_data_portal",
+      "api_docs",
+      "mcp_server",
+      "other"
+     ]
+    },
+    "label": {
+     "type": "string"
+    },
+    "url": {
+     "type": "string",
+     "pattern": "^https?://"
+    },
+    "platform": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "version": {
+       "type": "string"
+      },
+      "detected_by": {
+       "type": "string"
+      },
+      "confidence": {
+       "type": "string",
+       "enum": [
+        "high",
+        "medium",
+        "low"
+       ]
+      }
+     }
+    },
+    "status": {
+     "enum": [
+      "ok",
+      "partial",
+      "empty",
+      "error",
+      "unreachable",
+      "js_only",
+      "not_checked",
+      "robots_blocked"
+     ]
+    },
+    "https": {
+     "type": "boolean"
+    },
+    "needs_js": {
+     "type": "boolean"
+    },
+    "login_required": {
+     "type": "boolean"
+    },
+    "third_party": {
+     "type": "boolean"
+    },
+    "summary": {
+     "type": "string"
+    },
+    "evidence_ids": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^E\\d+$"
+     }
+    }
+   }
+  },
+  "evidence": {
+   "type": "object",
+   "required": [
+    "id",
+    "type",
+    "title",
+    "retrieved_at",
+    "retrieved_via"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^E\\d+$"
+    },
+    "type": {
+     "enum": [
+      "page",
+      "measurement",
+      "api_response",
+      "document",
+      "article",
+      "file",
+      "score"
+     ]
+    },
+    "title": {
+     "type": "string"
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "retrieved_at": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "retrieved_via": {
+     "enum": [
+      "live",
+      "cached_copy",
+      "api",
+      "bulk_file",
+      "headless_browser",
+      "manual",
+      "nso_document",
+      "web_search"
+     ]
+    },
+    "cached_copy_date": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "http_status": {
+     "type": [
+      "integer",
+      "string"
+     ]
+    },
+    "quote": {
+     "type": "string",
+     "description": "Exact words from the source. Never a paraphrase."
+    },
+    "gloss_en": {
+     "type": "string"
+    },
+    "measurement": {
+     "type": [
+      "object",
+      "array",
+      "string",
+      "number",
+      "boolean",
+      "null"
+     ]
+    },
+    "note": {
+     "type": "string"
+    },
+    "snapshot_path": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string"
+    }
+   },
+   "anyOf": [
+    {
+     "required": [
+      "quote"
+     ]
+    },
+    {
+     "required": [
+      "measurement"
+     ]
+    }
+   ]
+  },
+  "check": {
+   "type": "object",
+   "required": [
+    "id",
+    "family",
+    "dimension",
+    "name",
+    "status",
+    "result",
+    "confidence",
+    "method",
+    "evidence_ids"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^(C[1-7]|M[1-5]|Q[1-7]|A[1-3]|G[1-3]|L[1-2]|S([1-9]|1[0-4]))$"
+    },
+    "family": {
+     "type": "string"
+    },
+    "dimension": {
+     "type": "string",
+     "enum": [
+      "1.1",
+      "1.2",
+      "1.3",
+      "1.4",
+      "1.5",
+      "1.6",
+      "2.1",
+      "2.2",
+      "2.3",
+      "2.4",
+      "2.5",
+      "2.6"
+     ]
+    },
+    "name": {
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "pass",
+      "partial",
+      "fail",
+      "could_not_check",
+      "not_applicable",
+      "not_run"
+     ]
+    },
+    "result": {
+     "type": "string"
+    },
+    "confidence": {
+     "type": "string",
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ]
+    },
+    "method": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "M",
+       "L",
+       "H"
+      ]
+     }
+    },
+    "evidence_ids": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^E\\d+$"
+     }
+    },
+    "portal_ids": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^P\\d+$"
+     }
+    },
+    "needs_review": {
+     "type": "boolean"
+    },
+    "measurements": {
+     "type": "object"
+    }
+   }
+  },
+  "finding": {
+   "type": "object",
+   "required": [
+    "id",
+    "dimension",
+    "kind",
+    "title",
+    "observation",
+    "severity",
+    "confidence",
+    "verification",
+    "check_ids",
+    "evidence_ids",
+    "recommendation",
+    "offer",
+    "review"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^F\\d+$"
+    },
+    "dimension": {
+     "type": "string",
+     "enum": [
+      "1.1",
+      "1.2",
+      "1.3",
+      "1.4",
+      "1.5",
+      "1.6",
+      "2.1",
+      "2.2",
+      "2.3",
+      "2.4",
+      "2.5",
+      "2.6"
+     ]
+    },
+    "kind": {
+     "enum": [
+      "strength",
+      "gap",
+      "risk",
+      "inconsistency"
+     ]
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 140
+    },
+    "observation": {
+     "type": "string"
+    },
+    "severity": {
+     "enum": [
+      "high",
+      "medium",
+      "low",
+      "none"
+     ]
+    },
+    "confidence": {
+     "type": "string",
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ]
+    },
+    "verification": {
+     "enum": [
+      "verified",
+      "partly verified",
+      "unverified",
+      "inferred"
+     ]
+    },
+    "check_ids": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string"
+     }
+    },
+    "evidence_ids": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "pattern": "^E\\d+$"
+     }
+    },
+    "recommendation": {
+     "type": "object",
+     "required": [
+      "action",
+      "effort"
+     ],
+     "properties": {
+      "action": {
+       "type": "string"
+      },
+      "effort": {
+       "enum": [
+        "quick_fix",
+        "project",
+        "programme"
+       ]
+      },
+      "unlocks": {
+       "type": "string"
+      }
+     }
+    },
+    "offer": {
+     "type": "object",
+     "required": [
+      "component"
+     ],
+     "properties": {
+      "component": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 8
+      },
+      "text": {
+       "type": "string"
+      }
+     }
+    },
+    "self_report_contrast": {
+     "type": "string"
+    },
+    "review": {
+     "type": "object",
+     "required": [
+      "status"
+     ],
+     "properties": {
+      "status": {
+       "enum": [
+        "pending",
+        "accepted",
+        "edited",
+        "rejected"
+       ]
+      },
+      "by": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "score": {
+   "type": "object",
+   "required": [
+    "source",
+    "indicator",
+    "value",
+    "unit",
+    "year",
+    "provenance",
+    "stale",
+    "evidence_ids"
+   ],
+   "properties": {
+    "source": {
+     "type": "string"
+    },
+    "indicator": {
+     "type": "string"
+    },
+    "value": {
+     "type": [
+      "number",
+      "string",
+      "null"
+     ]
+    },
+    "unit": {
+     "type": "string"
+    },
+    "year": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "edition": {
+     "type": "string"
+    },
+    "rank": {
+     "type": "string"
+    },
+    "provenance": {
+     "enum": [
+      "primary",
+      "cited_by_nso",
+      "secondary",
+      "not_retrieved"
+     ]
+    },
+    "stale": {
+     "type": "boolean"
+    },
+    "note": {
+     "type": "string"
+    },
+    "history": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "year",
+       "value"
+      ]
+     }
+    },
+    "peers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "value"
+      ]
+     }
+    },
+    "evidence_ids": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^E\\d+$"
+     }
+    }
+   }
+  }
+ },
+ "oneOf": [
+  {
+   "$ref": "#/$defs/profile"
+  },
+  {
+   "type": "object",
+   "required": [
+    "profile"
+   ],
+   "properties": {
+    "profile": {
+     "$ref": "#/$defs/profile"
+    },
+    "dimensions": {
+     "type": "array"
+    },
+    "offers": {
+     "type": "array"
+    },
+    "builder": {
+     "type": "string"
+    },
+    "sha": {
+     "type": "string"
+    }
+   }
+  }
+ ]
+}

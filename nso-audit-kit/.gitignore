@@ -1,0 +1,7 @@
+# Country audits stay out of the repository. Keep them locally in results/<ISO3>/<run>/.
+results/*
+!results/README.md
+# A finished audit used by the self-test to check a byte-for-byte rebuild, kept locally only.
+samples/
+__pycache__/
+*.zip
