@@ -1,0 +1,1989 @@
+{
+ "spec_version": "1.3",
+ "source": "Pre-mission NSO audit agent: design and NISR sample (Claude Doc, rev 11, 14 Dec 2026), check catalogue; status rules added for the kit on 16 Dec 2026. Checks C5, C6, Q5, Q6 and S8 to S12 added in 1.1 (17 Dec 2026) from PARIS21 SPEED, the CCSA AI-ready official statistics recommendations and the AI4Data AI-ready data framework; see spec/frameworks.json. Checks C7 (local-language catalog search), M5 (area codes and boundaries), Q7 (disaggregation), S13 (accessibility) and S14 (low bandwidth) added in 1.2 (18 Dec 2026). Checks T1 to T5 (standards, classifications, SDMX and platform lifecycle) and I1 to I3 (statistics plan cycle, World Bank and donor financing) added in 1.3 (20 Dec 2026) to inform capacity building, tools, standards adoption and investment.",
+ "checks": [
+  {
+   "id": "C1",
+   "family": "estate",
+   "dimension": "2.3",
+   "name": "Portal inventory",
+   "question": "Which public portals does the office run, on what software, and can each be reached?",
+   "method": [
+    "M",
+    "L"
+   ],
+   "where_to_look": [
+    "Main site navigation, footer and any 'data', 'statistics', 'portals', 'open data' or 'services' page",
+    "Known subdomains: microdata., nada., catalog., data., statsbank., dataportal., sdg., gis., opendata., api., dashboard.",
+    "Open SDG sites on GitHub Pages; ArcGIS Hub sites; Open Data for Africa / Knoema country portals",
+    "The National Summary Data Page linked from the IMF Dissemination Standards Bulletin Board",
+    "Release calendar and publications pages"
+   ],
+   "procedure": [
+    "Start from the main site and follow every link that leads to data, not only documents.",
+    "For each portal record one estate entry: role (from spec/enums.json portal_roles), label, url, platform name, version, how it was detected and a confidence.",
+    "Record whether the portal answers over https, whether the content needs JavaScript, whether it needs a login, and its status (spec/enums.json portal_status).",
+    "Run tools/probe.py on the main site and each portal host where the network allows it; keep its evidence records.",
+    "Stop when no new data portal turns up from the main site, the known subdomains and one web search for '<office name> data portal'."
+   ],
+   "status_rules": {
+    "pass": "Every portal found was reached over https and its software was identified.",
+    "partial": "At least one portal is unreachable, needs a login, is served over plain http, or its software could not be identified.",
+    "fail": "Only the main site was found and it offers no data beyond documents (PDF), or the main site itself is down.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "portals_found",
+    "portals_unreachable",
+    "portals_http_only",
+    "portals_login",
+    "portals_js_only",
+    "platforms"
+   ],
+   "points_to_components": [
+    2
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.0"
+  },
+  {
+   "id": "C2",
+   "family": "catalog_metadata",
+   "dimension": "2.3",
+   "name": "Catalog search test",
+   "question": "Does the office's own catalog search put the right study or table in the top five results for common user queries?",
+   "method": [
+    "M"
+   ],
+   "where_to_look": [
+    "Keyword search of the microdata catalog and of the indicator or table platform"
+   ],
+   "procedure": [
+    "Build the query set with the fixed rules in protocols/c2-search-test.md (20 queries, or at least 10 when the catalog is small).",
+    "Run each query once on each catalog that has keyword search. Record the top five titles.",
+    "Mark a hit when the target study or table is in the top five."
+   ],
+   "status_rules": {
+    "pass": "16 or more of 20 queries (80 percent) are hits.",
+    "partial": "Between 50 and 79 percent of queries are hits.",
+    "fail": "Fewer than 50 percent are hits, or no catalog offers keyword search.",
+    "could_not_check": "The search could not be run (catalog unreachable, search needs a login, or the run was skipped). Say which."
+   },
+   "measurement_keys": [
+    "queries_run",
+    "hits_top5",
+    "hit_rate",
+    "search_available",
+    "catalog_searched"
+   ],
+   "points_to_components": [
+    8,
+    7
+   ],
+   "default_severity_if_fail": "medium",
+   "protocol_file": "protocols/c2-search-test.md",
+   "since": "1.0"
+  },
+  {
+   "id": "C3",
+   "family": "catalog_metadata",
+   "dimension": "2.3",
+   "name": "Search engine reach",
+   "question": "Can search engines and dataset search find the office's data?",
+   "method": [
+    "M"
+   ],
+   "where_to_look": [
+    "/robots.txt and /sitemap.xml on every portal host",
+    "schema.org Dataset JSON-LD on three sampled dataset pages",
+    "Google Dataset Search for the office's name"
+   ],
+   "procedure": [
+    "Run tools/probe.py for robots.txt and sitemap.xml on each portal host.",
+    "Open three dataset or study pages and look for JSON-LD with @type Dataset.",
+    "Search Google Dataset Search for the office's name and record the number of results, if reachable."
+   ],
+   "status_rules": {
+    "pass": "A sitemap lists dataset or study pages AND the sampled dataset pages carry schema.org Dataset markup.",
+    "partial": "Only one of the two: a sitemap that lists dataset pages, or Dataset markup.",
+    "fail": "No sitemap that lists dataset pages and no Dataset markup on the sampled pages.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "sitemap_xml",
+    "sitemap_line_in_robots",
+    "sitemap_lists_datasets",
+    "sitemap_lastmod_distinct",
+    "dataset_markup_pages",
+    "dataset_search_results"
+   ],
+   "points_to_components": [
+    5
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.0"
+  },
+  {
+   "id": "C4",
+   "family": "catalog_metadata",
+   "dimension": "2.3",
+   "name": "Identifiers and citation",
+   "question": "Do dataset pages carry a persistent identifier and a recommended citation?",
+   "method": [
+    "M",
+    "L"
+   ],
+   "where_to_look": [
+    "Three flagship study or dataset pages (census, labour force survey, household survey, CPI table)"
+   ],
+   "procedure": [
+    "Open three flagship dataset pages.",
+    "Record whether each shows a DOI or other persistent identifier and a recommended citation text."
+   ],
+   "status_rules": {
+    "pass": "All three sampled pages show a persistent identifier and a recommended citation.",
+    "partial": "Some sampled pages show one or both.",
+    "fail": "None of the sampled pages shows either.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "pages_sampled",
+    "with_pid",
+    "with_citation"
+   ],
+   "points_to_components": [
+    5
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.0"
+  },
+  {
+   "id": "C5",
+   "family": "catalog_metadata",
+   "dimension": "2.3",
+   "name": "Languages",
+   "question": "Are the office's data, metadata and search offered in the country's main languages?",
+   "method": [
+    "M",
+    "L"
+   ],
+   "where_to_look": [
+    "Language switcher on the main site and each data portal",
+    "Titles and descriptions of the flagship records used in M2, in each language offered",
+    "The country's official languages (constitution or statistics law), and the languages listed in nso.languages"
+   ],
+   "procedure": [
+    "List the official or main national languages; use nso.languages from scoping and add any the constitution names.",
+    "For the main site and each data portal from C1, record which of those languages the interface offers.",
+    "For the four flagship records from M2, record whether the title and description exist in each language offered, not only the menus.",
+    "Run the C2 catalog search once in a second national language with two of the C2 queries translated, if the catalog offers that language; record hits in the top five. From kit 1.2 the full local-language search test is check C7; in a 1.2 profile, take this step's result from C7 instead of running it again."
+   ],
+   "status_rules": {
+    "pass": "Interface and flagship metadata are offered in every main national language, or the country has one main language and everything is in it.",
+    "partial": "Only the menus are translated, only some portals or records are, or search fails in the second language.",
+    "fail": "The country has more than one main language and data and metadata are offered in one only.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "national_languages",
+    "languages_by_portal",
+    "flagship_records_by_language",
+    "second_language_hits_top5"
+   ],
+   "points_to_components": [
+    8,
+    5
+   ],
+   "default_severity_if_fail": "low",
+   "since": "1.1",
+   "frameworks": [
+    "AI4Data AI-ready data framework: Inclusive",
+    "SPEED En.6 (level 10: multilingual discovery)",
+    "AI4Data cookbook ch. 4 Ask"
+   ],
+   "notes": "Kit 1.2 adds C7, which scores search in the national languages on its own. C5 keeps its 1.1 rules so 1.1 audits stay comparable; in a 1.2 audit C5 still records the search result, taken from C7."
+  },
+  {
+   "id": "C6",
+   "family": "catalog_metadata",
+   "dimension": "2.3",
+   "name": "Data-use statistics",
+   "question": "Does the office publish how its data are used: views, downloads, API calls or citations?",
+   "method": [
+    "M",
+    "L"
+   ],
+   "where_to_look": [
+    "Counters on catalog and dataset pages (NADA shows views and downloads)",
+    "Annual report sections on dissemination, website or user statistics",
+    "API or open data portal statistics pages; user satisfaction survey results"
+   ],
+   "procedure": [
+    "Open the four flagship records from M2 and note any view, download or citation counts shown.",
+    "Search the annual report and the dissemination pages for usage figures (downloads, API calls, visits, user survey).",
+    "Record the latest period the figures cover and whether they are machine-readable."
+   ],
+   "status_rules": {
+    "pass": "Usage figures for data products (downloads or API calls) are published for a period within the last two years.",
+    "partial": "Only website visits or older figures, or counts on some catalog pages only.",
+    "fail": "No usage figures found after the known paths and the site search.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "counters_on_records",
+    "usage_report",
+    "period",
+    "api_usage",
+    "user_survey"
+   ],
+   "points_to_components": [
+    3,
+    0
+   ],
+   "default_severity_if_fail": "low",
+   "since": "1.1",
+   "frameworks": [
+    "SPEED En.6 (suggested evidence: download and API usage statistics)",
+    "SPEED D.4",
+    "AI4Data cookbook ch. 7 Monitor use"
+   ]
+  },
+  {
+   "id": "C7",
+   "family": "catalog_metadata",
+   "dimension": "2.3",
+   "name": "Local-language catalog search",
+   "question": "Can users find the main data products by searching the catalog in the country's own languages, including non-Latin scripts and accented letters?",
+   "method": [
+    "M",
+    "L",
+    "H"
+   ],
+   "where_to_look": [
+    "The catalogs searched in C2 (microdata catalog, indicator or table platform), with the same search box",
+    "The office's own words for each concept in each national language: local-language pages, releases, questionnaires, census reports, glossaries",
+    "C5 national_languages and flagship_records_by_language"
+   ],
+   "procedure": [
+    "Choose up to four national languages other than the catalog's working language, official languages first, then by number of speakers (protocols/c7-local-language-search.md step 1).",
+    "Translate the eight fixed C2 concepts into each language, taking the office's own word first, then a terminology source, then Wikipedia, then a model translation; record the source of each, and write the list into the evidence before searching.",
+    "Run each query on each catalog C2 searched; record the top five titles, the result count, any error, and whether the query shows back correctly on the results page. tools/langsearch.py nada does this for a NADA catalog.",
+    "On queries 1 and 8 of each language, run the decomposed-Unicode and accent-free variants that apply (tools/langsearch.py plan lists them), and traditional characters for Chinese.",
+    "Mark hits as in C2, then grade with tools/langsearch.py grade; for each language under the pass bar, record whether the catalog lacks metadata in that language or the search fails on text it holds."
+   ],
+   "status_rules": {
+    "pass": "Every tested language finds the target in the top five for at least 5 of 8 queries (60 percent), no query errors or comes back garbled, and every spelling variant finds what the native form found. In a one-language country whose language uses accents or another script, every variant holds.",
+    "partial": "At least one tested language reaches 2 of 8 (25 percent) but not every language reaches 60 percent; or every language reaches 60 percent but a spelling variant loses results or a query comes back garbled.",
+    "fail": "Every tested language is under 25 percent, or accented or non-Latin queries give errors in every tested language, or no catalog offers keyword search.",
+    "could_not_check": "The search could not be run (catalog unreachable, search needs a login, or the run was skipped). Say which.",
+    "not_applicable": "The country has one main language, it is the catalog's working language, and it is written in plain Latin letters without accents; C2 already covers it."
+   },
+   "measurement_keys": [
+    "languages_tested",
+    "worst_hit_rate",
+    "best_hit_rate",
+    "script_handling_ok",
+    "diacritic_variants_ok",
+    "search_available",
+    "catalog_searched"
+   ],
+   "points_to_components": [
+    8,
+    7
+   ],
+   "default_severity_if_fail": "medium",
+   "protocol_file": "protocols/c7-local-language-search.md",
+   "notes": "Queries from a model translation need a speaker of the language to confirm them before the report (needs_review). A failure has two causes with different fixes: no metadata in that language (multilingual metadata or cross-language search) or search that breaks on text it holds (Unicode normalization, accent folding, language analyzers or semantic search).",
+   "since": "1.2",
+   "frameworks": [
+    "AI4Data AI-ready data framework: Inclusive",
+    "SPEED En.6 (level 10: multilingual discovery)",
+    "CCSA R.19 semantic search in the catalog",
+    "AI4Data cookbook ch. 4 Ask and ch. 6 Evaluate"
+   ]
+  },
+  {
+   "id": "M1",
+   "family": "catalog_metadata",
+   "dimension": "2.1",
+   "name": "Standard metadata exports",
+   "question": "Are metadata exported in a standard (DDI, SDMX, DCAT, Dublin Core) that parses?",
+   "method": [
+    "M"
+   ],
+   "where_to_look": [
+    "Export links on study and table pages (DDI XML, JSON, RDF)",
+    "SDMX structure endpoints",
+    "DCAT catalog files"
+   ],
+   "procedure": [
+    "Look for export links on the three sampled study pages and on the indicator platform.",
+    "Download one export of each kind found and parse it (XML well-formed, root element or JSON keys as expected). Record the schema version."
+   ],
+   "status_rules": {
+    "pass": "A standard export is offered and parses for every sampled record.",
+    "partial": "A standard export exists but fails to parse, or exists on only some portals.",
+    "fail": "Metadata come only as PDF or HTML pages.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "formats_found",
+    "schema_versions",
+    "parse_ok",
+    "records_sampled"
+   ],
+   "points_to_components": [
+    7
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.0"
+  },
+  {
+   "id": "M2",
+   "family": "catalog_metadata",
+   "dimension": "2.1",
+   "name": "Metadata completeness",
+   "question": "How complete are the metadata on flagship studies and indicators?",
+   "method": [
+    "M",
+    "L"
+   ],
+   "where_to_look": [
+    "Four flagship records: the latest census, labour force survey, household or living-standards survey, and the CPI series"
+   ],
+   "procedure": [
+    "Score each record on nine fields: title, abstract, geographic coverage, time period, sampling or methodology, unit and universe, producer or source, citation, contact.",
+    "A field counts as filled only when it holds real content (not '0', 'N/A', 'TBD' or a template token).",
+    "Record the score per record and the mean."
+   ],
+   "status_rules": {
+    "pass": "Mean completeness is 0.8 or higher.",
+    "partial": "Mean completeness is from 0.5 to under 0.8.",
+    "fail": "Mean completeness is under 0.5.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "records_scored",
+    "fields_per_record",
+    "mean_completeness",
+    "per_record"
+   ],
+   "points_to_components": [
+    5
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.0"
+  },
+  {
+   "id": "M3",
+   "family": "catalog_metadata",
+   "dimension": "2.1",
+   "name": "Metadata errors",
+   "question": "Do the sampled records contain placeholder values, typos or conflicting titles?",
+   "method": [
+    "L",
+    "H"
+   ],
+   "where_to_look": [
+    "The same four records as M2, plus file and table names on the download pages"
+   ],
+   "procedure": [
+    "List each error with record, field and the exact text: placeholder values, template tokens, typos in titles, duplicate or conflicting titles, wrong years.",
+    "Mark needs_review: staff confirm each error before it goes in a finding."
+   ],
+   "status_rules": {
+    "pass": "No errors found in the sampled records.",
+    "partial": "One to three errors.",
+    "fail": "More than three errors, or errors in at least half of the sampled records.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "records_checked",
+    "errors_found",
+    "errors"
+   ],
+   "points_to_components": [
+    5
+   ],
+   "default_severity_if_fail": "low",
+   "since": "1.0"
+  },
+  {
+   "id": "M4",
+   "family": "catalog_metadata",
+   "dimension": "2.1",
+   "name": "Standard classifications",
+   "question": "Do metadata and tables reference standard classifications?",
+   "method": [
+    "L"
+   ],
+   "where_to_look": [
+    "Metadata of the M2 records, CPI tables, labour and business tables"
+   ],
+   "procedure": [
+    "Look for ISIC, ISCO, COICOP, ISO 3166 or M49 codes, HS, SDG codes or their national adaptations, named in metadata or table labels."
+   ],
+   "status_rules": {
+    "pass": "Two or more standard classifications are referenced.",
+    "partial": "One standard classification is referenced.",
+    "fail": "None is referenced although the series need them.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "classifications_found"
+   ],
+   "points_to_components": [
+    5
+   ],
+   "default_severity_if_fail": "low",
+   "since": "1.0"
+  },
+  {
+   "id": "M5",
+   "family": "catalog_metadata",
+   "dimension": "2.1",
+   "name": "Area codes and boundaries",
+   "question": "Do subnational data carry standard area codes, and is there an official boundary file with the same codes, so the data can be mapped and joined?",
+   "method": [
+    "M",
+    "L"
+   ],
+   "where_to_look": [
+    "The subnational tables and API responses used in Q7",
+    "The office's GIS or geoportal from C1, census cartography pages, and the national mapping agency",
+    "Third-party copies (HDX common operational datasets, geoBoundaries): record them, but they do not count as the office's own"
+   ],
+   "procedure": [
+    "In two subnational tables or API responses (from Q7), record whether areas carry codes (official national codes, ISO 3166-2, P-codes) or names only, and which code system.",
+    "Find a boundary file for the first subnational level from the office or the national mapping agency (shapefile, GeoJSON, GeoPackage, KML, or a WFS or ArcGIS feature service). Record source, format, the date of the boundaries, the licence, and whether it carries the same codes.",
+    "Join test: run tools/geojoin.py on the codes in one table and the code field of the boundary file; record the share of the table's areas that match. With names only, run it with --names (case and accents folded) and say so.",
+    "Grade with tools/geojoin.py --grade, or by the status rules."
+   ],
+   "status_rules": {
+    "pass": "Subnational data carry area codes, the office or the national mapping agency publishes a downloadable boundary file with the same codes, and 95 percent or more of the table's areas join.",
+    "partial": "Codes without an official boundary file, a boundary file without codes in the data, boundaries only from a third party, a join under 95 percent, or names only that join after folding.",
+    "fail": "Subnational data use names only and no boundary file can be found from any source, or the office publishes no subnational data.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "area_codes_in_data",
+    "code_system",
+    "boundary_source",
+    "boundary_formats",
+    "boundary_date",
+    "boundary_licence",
+    "join_match_rate"
+   ],
+   "points_to_components": [
+    5,
+    4
+   ],
+   "default_severity_if_fail": "medium",
+   "protocol_file": "protocols/m5-area-codes-and-boundaries.md",
+   "since": "1.2",
+   "notes": "A desk check of whether data and maps can be joined; it does not judge the accuracy of the boundaries.",
+   "frameworks": [
+    "CCSA R.2 standard taxonomies and code lists",
+    "CCSA R.10 quality checks on geospatial data",
+    "AI4Data AI-ready data framework: Interoperable",
+    "IMF StatGPT: queries by geography"
+   ]
+  },
+  {
+   "id": "Q1",
+   "family": "quality_timeliness",
+   "dimension": "2.2",
+   "name": "Release calendar",
+   "question": "Is there an advance release calendar, and can machines read it?",
+   "method": [
+    "M"
+   ],
+   "where_to_look": [
+    "Release calendar or scheduled publications page; IMF NSDP calendar"
+   ],
+   "procedure": [
+    "Open the calendar and record: exact dates or only weeks or months; how far ahead it runs; format (HTML table, iCal, CSV, API, PDF, JavaScript only)."
+   ],
+   "status_rules": {
+    "pass": "Exact release dates for at least the next three months, in HTML text, iCal, CSV or an API.",
+    "partial": "A calendar exists but only as PDF, as week-of-month dates, or in a page whose dates need JavaScript.",
+    "fail": "No advance release calendar found.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "calendar_found",
+    "exact_dates",
+    "months_ahead",
+    "format"
+   ],
+   "points_to_components": [
+    2
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.0"
+  },
+  {
+   "id": "Q2",
+   "family": "quality_timeliness",
+   "dimension": "2.2",
+   "name": "Timeliness",
+   "question": "How many days pass from the end of the reference period to release for CPI, quarterly GDP and the labour force survey?",
+   "method": [
+    "M"
+   ],
+   "where_to_look": [
+    "Latest CPI, GDP and labour force survey releases and their publication dates"
+   ],
+   "procedure": [
+    "For each series compute lag_days = release date minus last day of the reference period.",
+    "Thresholds follow the IMF SDDS periodicity and timeliness: CPI 30 days, quarterly GDP 90 days, quarterly labour force survey 90 days (annual LFS: 180 days)."
+   ],
+   "status_rules": {
+    "pass": "All three series are released within their thresholds.",
+    "partial": "One or two series are within their thresholds.",
+    "fail": "None is within its threshold.",
+    "could_not_check": "Release dates could not be found for any of the three series."
+   },
+   "measurement_keys": [
+    "cpi_lag_days",
+    "gdp_lag_days",
+    "lfs_lag_days",
+    "reference_periods"
+   ],
+   "points_to_components": [
+    0
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.0"
+  },
+  {
+   "id": "Q3",
+   "family": "quality_timeliness",
+   "dimension": "2.2",
+   "name": "Consistency",
+   "question": "Is the same headline figure shown the same way on the homepage, the release, the indicator portal and the SDG portal?",
+   "method": [
+    "M",
+    "H"
+   ],
+   "where_to_look": [
+    "Homepage key figures, the latest release, the indicator platform, the SDG portal"
+   ],
+   "procedure": [
+    "Pick two headline figures (CPI inflation and population or GDP growth). Record each value, period and page side by side.",
+    "Compare only values that refer to the same series and period (evidence rule 7)."
+   ],
+   "status_rules": {
+    "pass": "Values agree everywhere they appear, and no page shows an outdated figure as current.",
+    "partial": "A page shows an older vintage or stale figure as current, or differences are explained by vintage.",
+    "fail": "Conflicting values for the same series and period.",
+    "could_not_check": "Fewer than two places that show the same figure could be read."
+   },
+   "measurement_keys": [
+    "figures_compared",
+    "values"
+   ],
+   "points_to_components": [
+    2
+   ],
+   "default_severity_if_fail": "low",
+   "since": "1.0"
+  },
+  {
+   "id": "Q4",
+   "family": "quality_timeliness",
+   "dimension": "2.2",
+   "name": "Revision notes",
+   "question": "Are revision policies and revision notes published for headline series?",
+   "method": [
+    "L"
+   ],
+   "where_to_look": [
+    "Revision policy page; notes in the latest CPI and GDP releases"
+   ],
+   "procedure": [
+    "Look for a revision policy and for revision notes in the latest CPI and GDP releases."
+   ],
+   "status_rules": {
+    "pass": "A revision policy and revision notes on headline series are both published.",
+    "partial": "Only one of the two.",
+    "fail": "Neither was found after the known paths and the site search.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "revision_policy",
+    "revision_notes_series"
+   ],
+   "points_to_components": [
+    5
+   ],
+   "default_severity_if_fail": "low",
+   "since": "1.0"
+  },
+  {
+   "id": "Q5",
+   "family": "quality_timeliness",
+   "dimension": "2.2",
+   "name": "Quality information and corrections",
+   "question": "Are quality reports, known limitations and corrections published, and can users report an error?",
+   "method": [
+    "M",
+    "L"
+   ],
+   "where_to_look": [
+    "Quality page, quality assurance framework, quality reports or methodological notes for CPI, GDP and the labour force survey",
+    "Observation status flags in tables and API responses (provisional, estimated, break)",
+    "Errata, corrections or 'notice' pages; contact or feedback forms that name errors; statements correcting misuse of statistics"
+   ],
+   "procedure": [
+    "Look for a quality assurance framework and for a quality report or quality indicators on two headline series.",
+    "In one API response or downloadable table from A1 or A2, check whether observations carry status flags.",
+    "Look for an errata or corrections page and for a channel to report errors or misuse; record the latest correction date if any.",
+    "Do the second pass on any quoted policy text."
+   ],
+   "status_rules": {
+    "pass": "Quality reports or indicators for headline series are published, observation status is machine-readable, and corrections are published.",
+    "partial": "One or two of the three.",
+    "fail": "None of the three found after the known paths and the site search.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "quality_framework",
+    "quality_reports_series",
+    "status_flags_machine_readable",
+    "corrections_page",
+    "error_report_channel",
+    "latest_correction"
+   ],
+   "points_to_components": [
+    5,
+    8
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.1",
+   "frameworks": [
+    "CCSA R.8, R.11, R.36",
+    "SPEED En.3 (quality report as evidence)",
+    "AI4Data AI-ready data framework: Trustworthy",
+    "AI4Data cookbook ch. 5 Trust"
+   ]
+  },
+  {
+   "id": "Q6",
+   "family": "quality_timeliness",
+   "dimension": "2.2",
+   "name": "Versions and change logs",
+   "question": "Can a user or an agent tell which version of a dataset a figure came from, and what changed since?",
+   "method": [
+    "M",
+    "L"
+   ],
+   "where_to_look": [
+    "Version numbers, release dates and 'last updated' fields on the flagship records from M2",
+    "Change logs, release notes, vintage or real-time databases, archived releases",
+    "API documentation for version or vintage parameters; SDMX dataflow versions; DDI version statements",
+    "Update notifications: RSS, email alerts, API change feeds"
+   ],
+   "procedure": [
+    "For the four flagship records, record whether a version or vintage and a last-updated date are shown.",
+    "Look for a change log or release notes for data and for the API, and for archived earlier releases or vintages of one headline series.",
+    "Check the API documentation (A3) for a version or vintage parameter.",
+    "Note any update notification channel."
+   ],
+   "status_rules": {
+    "pass": "Flagship records show a version or date, earlier releases or vintages of a headline series can be retrieved, and a change log exists.",
+    "partial": "Dates only, or a change log without retrievable earlier releases, or the reverse.",
+    "fail": "No version, date or change log found on the flagship records.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "records_with_version",
+    "records_with_date",
+    "change_log",
+    "vintages_available",
+    "api_version_parameter",
+    "update_notifications"
+   ],
+   "points_to_components": [
+    7,
+    2
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.1",
+   "frameworks": [
+    "SPEED En.4",
+    "CCSA R.4, R.18, R.22, R.23",
+    "AI4Data cookbook ch. 5 Trust"
+   ]
+  },
+  {
+   "id": "Q7",
+   "family": "quality_timeliness",
+   "dimension": "2.2",
+   "name": "Disaggregation",
+   "question": "Are key indicators published by sex, age group and subnational area, in a form a machine can read?",
+   "method": [
+    "M",
+    "L"
+   ],
+   "where_to_look": [
+    "Indicator platform, data portal tables and API",
+    "Statistical tables of the latest census, labour force survey and household survey reports",
+    "The SDG portal, when the office runs one"
+   ],
+   "procedure": [
+    "Take six indicators in this order: total population; unemployment rate; labour force participation rate; poverty headcount rate; school attendance or enrolment rate; literacy rate. Reserve, when the office does not produce one: infant mortality rate, births.",
+    "For each, look for the latest edition broken down by sex, by age group and by the first subnational level (region, province or state): indicator platform and API first, then data tables, then reports.",
+    "Record each of the 18 cells as machine (table on a web page, CSV or Excel, API or database query), pdf_only, or none, with the year and the address.",
+    "Grade with tools/disagg.py, which counts the cells and applies the status rules."
+   ],
+   "status_rules": {
+    "pass": "At least 5 of the 6 indicators are published by sex and by subnational area in machine-readable form, and at least 4 by age group.",
+    "partial": "Neither pass nor fail: some breakdowns are machine-readable, or most exist only in PDF reports.",
+    "fail": "At most one indicator has any breakdown at all (machine-readable or PDF).",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "indicators_checked",
+    "by_sex_machine",
+    "by_age_machine",
+    "by_region_machine",
+    "pdf_only_cells",
+    "none_cells"
+   ],
+   "points_to_components": [
+    4,
+    0
+   ],
+   "default_severity_if_fail": "medium",
+   "protocol_file": "protocols/q7-disaggregation.md",
+   "since": "1.2",
+   "notes": "Breakdowns that exist only in PDF tables count for partial, not pass: people can read them, agents and analysts cannot reuse them easily. Representativeness of the data itself needs a deep dive.",
+   "frameworks": [
+    "AI4Data AI-ready data framework: Inclusive",
+    "SDG 17.18.1 (disaggregation) and leave no one behind",
+    "IMF StatGPT: queries by geography"
+   ]
+  },
+  {
+   "id": "A1",
+   "family": "api_machine_readability",
+   "dimension": "2.4",
+   "name": "API endpoints",
+   "question": "Do public APIs answer with records for the main data products?",
+   "method": [
+    "M"
+   ],
+   "where_to_look": [
+    "NADA /index.php/api/catalog/search, PxWeb /api/v1 and /api/v2, SDMX /rest/dataflow, CKAN /api/3/action/package_list, ArcGIS Hub /api/feed and OGC endpoints, OpenAPI files"
+   ],
+   "procedure": [
+    "Run tools/probe.py with --api on each portal host. Record request, HTTP status and record count.",
+    "Try one documented call that should return headline data (CPI or GDP) when docs exist."
+   ],
+   "status_rules": {
+    "pass": "A documented API returns records for at least two main data products (CPI, GDP, labour force, microdata catalog).",
+    "partial": "An API exists but errors, returns no records, or covers only one product.",
+    "fail": "No public API found.",
+    "could_not_check": "API hosts refused the request on every allowed route."
+   },
+   "measurement_keys": [
+    "endpoints_probed",
+    "endpoints_answering",
+    "records_returned",
+    "products_covered"
+   ],
+   "points_to_components": [
+    7,
+    2
+   ],
+   "default_severity_if_fail": "high",
+   "since": "1.0"
+  },
+  {
+   "id": "A2",
+   "family": "api_machine_readability",
+   "dimension": "2.4",
+   "name": "Open formats",
+   "question": "In which formats are the headline series published?",
+   "method": [
+    "M"
+   ],
+   "where_to_look": [
+    "Latest CPI, GDP and labour force releases and their download pages; time series pages"
+   ],
+   "procedure": [
+    "For CPI, GDP and labour force record every format offered: CSV, JSON, SDMX, XLSX/XLS, ASCII/TXT, PDF, image."
+   ],
+   "status_rules": {
+    "pass": "All three headline series are offered in an open machine-readable format (CSV, JSON or SDMX).",
+    "partial": "Some are in an open format, or only Excel or zipped text files are offered.",
+    "fail": "The headline series are PDF or images only.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "formats_by_series"
+   ],
+   "points_to_components": [
+    2
+   ],
+   "default_severity_if_fail": "high",
+   "since": "1.0"
+  },
+  {
+   "id": "A3",
+   "family": "api_machine_readability",
+   "dimension": "2.4",
+   "name": "API documentation",
+   "question": "Is API documentation reachable and current?",
+   "method": [
+    "M",
+    "L"
+   ],
+   "where_to_look": [
+    "API docs pages, OpenAPI or Swagger files, developer pages"
+   ],
+   "procedure": [
+    "Open the docs and try one example call from them."
+   ],
+   "status_rules": {
+    "pass": "Docs are reachable, list endpoints with examples, and an example call works.",
+    "partial": "Docs exist but are broken, outdated or the example call fails.",
+    "fail": "No API documentation found.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "docs_url",
+    "openapi_spec",
+    "example_call_ok"
+   ],
+   "points_to_components": [
+    7
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.0"
+  },
+  {
+   "id": "G1",
+   "family": "ai_access",
+   "dimension": "2.5",
+   "name": "AI access points",
+   "question": "Can AI assistants and agents reach the office's data through a dedicated access point?",
+   "method": [
+    "M",
+    "L"
+   ],
+   "where_to_look": [
+    "/llms.txt on each host; MCP endpoints and their documentation; chatbot or assistant pages; documented agent endpoints"
+   ],
+   "procedure": [
+    "Run tools/probe.py for llms.txt.",
+    "Look for MCP server pages and AI assistant links on each portal. If an MCP server is documented and open, list its tools and make one search call; record the result count.",
+    "If a chatbot exists, ask it one question about the latest headline figure and record the answer and whether it cites a source."
+   ],
+   "status_rules": {
+    "pass": "An MCP server or documented agent endpoint returns results to a test call.",
+    "partial": "An AI access point exists but is limited: llms.txt only, an empty MCP server, or a chatbot that covers only some publications.",
+    "fail": "No llms.txt, MCP server, agent endpoint or chatbot found.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "llms_txt",
+    "mcp_endpoint",
+    "mcp_tools",
+    "mcp_test_results",
+    "chatbot",
+    "chatbot_test"
+   ],
+   "points_to_components": [
+    7,
+    8
+   ],
+   "default_severity_if_fail": "high",
+   "since": "1.0"
+  },
+  {
+   "id": "G2",
+   "family": "ai_access",
+   "dimension": "2.5",
+   "name": "AI crawler policy",
+   "question": "Does robots.txt block AI crawlers?",
+   "method": [
+    "M"
+   ],
+   "where_to_look": [
+    "/robots.txt on the main site and each data portal host"
+   ],
+   "procedure": [
+    "Run tools/probe.py; it parses robots.txt for the AI user agents listed in spec/enums.json ai_user_agents and for a site-wide Disallow."
+   ],
+   "status_rules": {
+    "pass": "No AI crawler is blocked on the main site or the data portals.",
+    "partial": "Some AI crawlers are blocked, or the policy differs between hosts.",
+    "fail": "All AI crawlers are blocked, or the whole site is disallowed for all agents.",
+    "could_not_check": "robots.txt could not be fetched on any host."
+   },
+   "measurement_keys": [
+    "hosts_checked",
+    "ai_agents_blocked",
+    "site_wide_disallow"
+   ],
+   "points_to_components": [
+    0
+   ],
+   "default_severity_if_fail": "low",
+   "notes": "A pass here describes access, not a recommendation: blocking can be a deliberate policy. Raise at the mission.",
+   "since": "1.0"
+  },
+  {
+   "id": "G3",
+   "family": "ai_access",
+   "dimension": "2.5",
+   "name": "AI answer test",
+   "question": "Do public AI assistants give the office's latest official figures, and do they cite the office?",
+   "method": [
+    "M",
+    "H"
+   ],
+   "where_to_look": [
+    "Two or three public AI assistants the team can use; the official values found in Q2 and Q3"
+   ],
+   "procedure": [
+    "Run the fixed 20-question protocol in protocols/g3-answer-test.md.",
+    "Grade each answer against the official value: correct, outdated, wrong or no answer; record whether the office is cited.",
+    "Record assistant name, version or date, and whether web search was on."
+   ],
+   "status_rules": {
+    "pass": "70 percent or more of answers are correct and at least half cite the office.",
+    "partial": "From 30 to 69 percent correct, or 70 percent correct but fewer than half cite the office.",
+    "fail": "Under 30 percent correct.",
+    "could_not_check": "No public assistant was available to the run, or the test was skipped. Say which."
+   },
+   "measurement_keys": [
+    "assistants",
+    "questions",
+    "correct",
+    "outdated",
+    "wrong",
+    "no_answer",
+    "cites_office"
+   ],
+   "points_to_components": [
+    8,
+    6
+   ],
+   "default_severity_if_fail": "medium",
+   "protocol_file": "protocols/g3-answer-test.md",
+   "since": "1.0"
+  },
+  {
+   "id": "L1",
+   "family": "licensing",
+   "dimension": "2.6",
+   "name": "Licence statements",
+   "question": "Is a licence stated on each portal, and is it the same everywhere?",
+   "method": [
+    "M",
+    "L"
+   ],
+   "where_to_look": [
+    "Terms, copyright, disclaimer and licence pages and footers of every portal; licence fields in metadata"
+   ],
+   "procedure": [
+    "Quote the licence or terms line from each portal in the estate.",
+    "Name the licence when it is a standard one (CC BY 4.0, CC0, ODbL, OGL)."
+   ],
+   "status_rules": {
+    "pass": "A named open licence is stated on every data portal and they agree.",
+    "partial": "A licence on some portals only, custom permissive terms instead of a named licence, or portals disagree.",
+    "fail": "No licence anywhere, or 'All rights reserved' on the data portals.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "licence_by_portal",
+    "named_licence",
+    "consistent"
+   ],
+   "points_to_components": [
+    5,
+    0
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.0"
+  },
+  {
+   "id": "L2",
+   "family": "licensing",
+   "dimension": "2.6",
+   "name": "Microdata access tiers",
+   "question": "Are microdata access tiers (public use, licensed, enclave) and their conditions stated?",
+   "method": [
+    "L"
+   ],
+   "where_to_look": [
+    "Microdata catalog access policy, terms of use, data request pages"
+   ],
+   "procedure": [
+    "Quote the policy text for each tier offered."
+   ],
+   "status_rules": {
+    "pass": "Access tiers and their conditions are stated.",
+    "partial": "Some access information, but tiers or conditions are unclear or the policy pages were not all read.",
+    "fail": "No access policy found although microdata are offered.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "tiers",
+    "policy_url"
+   ],
+   "points_to_components": [
+    0
+   ],
+   "default_severity_if_fail": "low",
+   "since": "1.0"
+  },
+  {
+   "id": "S1",
+   "family": "institutional_signals",
+   "dimension": "1.1",
+   "name": "Statistics strategy",
+   "question": "Is a current statistics strategy (NSDS) online, and does it mention AI, open data or data governance?",
+   "method": [
+    "L"
+   ],
+   "where_to_look": [
+    "NSDS or strategic plan page; annual work programme; annual report"
+   ],
+   "procedure": [
+    "Find the current strategy (covering the audit year). Read it and quote the lines on AI, data science, open data and data governance."
+   ],
+   "status_rules": {
+    "pass": "A current strategy is online and mentions AI or data science.",
+    "partial": "A current strategy without AI, or AI plans found only in other documents, or the strategy was found but not read.",
+    "fail": "No current strategy found.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "document",
+    "period",
+    "mentions"
+   ],
+   "points_to_components": [
+    0
+   ],
+   "default_severity_if_fail": "medium",
+   "notes": "Pillar I: desk signal only, no level.",
+   "since": "1.0"
+  },
+  {
+   "id": "S2",
+   "family": "institutional_signals",
+   "dimension": "1.1",
+   "name": "National AI policy",
+   "question": "Is there a national AI policy or strategy, and does it link to statistics?",
+   "method": [
+    "L"
+   ],
+   "where_to_look": [
+    "Ministry of ICT or digital economy; OECD.AI policy observatory; national news"
+   ],
+   "procedure": [
+    "Record title, status (in force, draft, withdrawn), date and any mention of the statistics office or official data."
+   ],
+   "status_rules": {
+    "pass": "A national AI policy is in force and names official statistics, the office or data infrastructure.",
+    "partial": "A policy is in force but does not link to statistics, or only a draft exists.",
+    "fail": "No national AI policy, or it was withdrawn.",
+    "could_not_check": "Sources could not be read."
+   },
+   "measurement_keys": [
+    "title",
+    "status",
+    "date",
+    "mentions_statistics"
+   ],
+   "points_to_components": [
+    0
+   ],
+   "default_severity_if_fail": "low",
+   "notes": "Pillar I: national context only.",
+   "since": "1.0"
+  },
+  {
+   "id": "S3",
+   "family": "institutional_signals",
+   "dimension": "1.2",
+   "name": "Laws published",
+   "question": "Are the statistics law and the data protection law published?",
+   "method": [
+    "L"
+   ],
+   "where_to_look": [
+    "Office's legal page; national gazette; data protection authority"
+   ],
+   "procedure": [
+    "Record the statistics act (number, year, amendments) and the data protection act, with links."
+   ],
+   "status_rules": {
+    "pass": "Both laws are published and current.",
+    "partial": "Only one of the two was found, or the published file is missing.",
+    "fail": "Neither was found.",
+    "could_not_check": "Sources could not be read."
+   },
+   "measurement_keys": [
+    "statistics_law",
+    "data_protection_law"
+   ],
+   "points_to_components": [
+    0
+   ],
+   "default_severity_if_fail": "low",
+   "notes": "Pillar I: desk signal only.",
+   "since": "1.0"
+  },
+  {
+   "id": "S4",
+   "family": "estate",
+   "dimension": "1.4",
+   "name": "Platform health",
+   "question": "Are the office's platforms secure, responsive, current and readable?",
+   "method": [
+    "M"
+   ],
+   "where_to_look": [
+    "Every portal in the estate"
+   ],
+   "procedure": [
+    "Run tools/probe.py with --links on each portal: https, response time (median of three), broken links among up to 50 same-host links on the home page, end-of-life software (NADA 4.x, Nesstar, DevInfo, old CMS versions in headers), pages that need JavaScript."
+   ],
+   "status_rules": {
+    "pass": "All portals use https, none runs end-of-life software, and under 5 percent of sampled links are broken.",
+    "partial": "Any one of: a portal on http, end-of-life software, 5 percent or more broken links, or content that needs JavaScript.",
+    "fail": "The main site or main data portal is down, or the main data portal runs end-of-life software over http.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "https_by_portal",
+    "median_response_ms",
+    "broken_links",
+    "eol_software",
+    "js_only_pages"
+   ],
+   "points_to_components": [
+    7,
+    2
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.0"
+  },
+  {
+   "id": "S5",
+   "family": "external_evidence",
+   "dimension": "1.5",
+   "name": "NSDS funding",
+   "question": "Is the statistics plan funded, and do Bank or donor projects fund statistics?",
+   "method": [
+    "M"
+   ],
+   "where_to_look": [
+    "UN SDG Global Database, series SG_STT_NSDSFND (17.18.3); PARIS21 NSDS status; World Bank projects; annual report and budget speech"
+   ],
+   "procedure": [
+    "Pull 17.18.3 for the country with tools/fetch_external.py or by hand.",
+    "List World Bank or donor projects that fund statistics, with dates.",
+    "Quote budget statements from the office's annual report."
+   ],
+   "status_rules": {
+    "pass": "17.18.3 reports a plan that is fully funded and under implementation.",
+    "partial": "A plan under implementation but not fully funded, or published budget concerns.",
+    "fail": "No plan, or the plan is not funded.",
+    "could_not_check": "No funding source could be read."
+   },
+   "measurement_keys": [
+    "sdg_17_18_3",
+    "projects",
+    "budget_statements"
+   ],
+   "points_to_components": [
+    0
+   ],
+   "default_severity_if_fail": "medium",
+   "notes": "Pillar I: desk signal only.",
+   "since": "1.0"
+  },
+  {
+   "id": "S6",
+   "family": "institutional_signals",
+   "dimension": "1.6",
+   "name": "Partners named",
+   "question": "Which partners are named on the office's sites and reports?",
+   "method": [
+    "L"
+   ],
+   "where_to_look": [
+    "Partners page, annual report, project pages, news"
+   ],
+   "procedure": [
+    "List partners and what each supports. Mark those working on AI, data dissemination or open data."
+   ],
+   "status_rules": {
+    "pass": "At least one named partner supports AI or data dissemination.",
+    "partial": "Partners are named, but none on AI or dissemination.",
+    "fail": "No partners named.",
+    "could_not_check": "Sources could not be read."
+   },
+   "measurement_keys": [
+    "partners"
+   ],
+   "points_to_components": [
+    0
+   ],
+   "default_severity_if_fail": "low",
+   "notes": "Pillar I: desk signal only.",
+   "since": "1.0"
+  },
+  {
+   "id": "S7",
+   "family": "institutional_signals",
+   "dimension": "1.3",
+   "name": "Skills",
+   "question": "What public signals exist about staff skills and capacity?",
+   "method": [
+    "L"
+   ],
+   "where_to_look": [
+    "Annual report (vacancy rate, staff numbers, training), data science or AI unit pages, job adverts"
+   ],
+   "procedure": [
+    "Quote figures on staffing and any data science or AI unit."
+   ],
+   "status_rules": {
+    "pass": "Public evidence of a data science or AI unit, or staff trained in those skills, and no reported capacity crisis.",
+    "partial": "Mixed signals, for example AI plans alongside a high vacancy rate.",
+    "fail": "Public evidence of severe capacity gaps and no data science capacity.",
+    "could_not_check": "No public signal. This is expected: the mission covers skills."
+   },
+   "measurement_keys": [
+    "vacancy_rate",
+    "staff",
+    "units",
+    "training"
+   ],
+   "points_to_components": [
+    5
+   ],
+   "default_severity_if_fail": "medium",
+   "notes": "Pillar I: the design leaves skills to the mission; record only what is public.",
+   "since": "1.0"
+  },
+  {
+   "id": "S8",
+   "family": "institutional_signals",
+   "dimension": "1.1",
+   "name": "AI and data governance policies",
+   "question": "Has the office published its own rules for data and AI: a data or AI strategy, ethics principles, a governance body or an ethics or privacy impact procedure?",
+   "method": [
+    "L"
+   ],
+   "where_to_look": [
+    "About, governance, policies and legal pages; data governance or data management policy",
+    "Ethics committee or statistical ethics board pages, with terms of reference or members",
+    "AI policy, AI-use policy, generative AI guidance, responsible AI or ethics principles",
+    "Privacy notice, data protection impact assessment (DPIA) template or procedure, confidentiality policy"
+   ],
+   "procedure": [
+    "Search the site and one web search ('<office> AI policy', '<office> ethics committee', '<office> data governance policy').",
+    "Record each document found: kind (data or AI strategy, AI-use policy, ethics principles, governance body, DPIA or ethics procedure, data governance policy), title, date and status.",
+    "Quote the passage that says the rule applies to AI, machine learning or new data sources, if any.",
+    "Do the second pass on each quote."
+   ],
+   "status_rules": {
+    "pass": "A published AI-use policy or ethics principles that cover AI, and a named body or procedure that reviews AI or new-data projects.",
+    "partial": "Only one of the two, or only a general data governance or privacy policy that does not mention AI.",
+    "fail": "No data governance, ethics or AI policy found after the known paths, the site search and a web search.",
+    "could_not_check": "Policy pages could not be loaded. Most offices do not publish these: record what was tried."
+   },
+   "measurement_keys": [
+    "documents",
+    "ai_use_policy",
+    "ethics_principles",
+    "governance_body",
+    "impact_assessment_procedure",
+    "data_governance_policy"
+   ],
+   "points_to_components": [
+    0,
+    1
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.1",
+   "notes": "Pillar I: desk signal only, no level. Whether a body works in practice is a mission question.",
+   "frameworks": [
+    "SPEED P.3, P.4, P.5, En.1",
+    "CCSA R.13, R.20",
+    "Oxford Insights: AI ethics principles published; data governance policy",
+    "AI4Data cookbook ch. 8 Govern"
+   ]
+  },
+  {
+   "id": "S9",
+   "family": "institutional_signals",
+   "dimension": "1.1",
+   "name": "Transparency of AI use",
+   "question": "Does the office say publicly where it uses AI: a register of AI models or components, notes in methodology, or labels on AI-made content?",
+   "method": [
+    "L"
+   ],
+   "where_to_look": [
+    "AI register, algorithm register or 'how we use AI' page",
+    "Methodology notes of releases that use machine learning (coding, imputation, nowcasting, satellite data)",
+    "Chatbot or assistant pages: disclosure that answers are AI-generated, sources shown, limits stated",
+    "National algorithm or AI register run by government, filtered to the office"
+   ],
+   "procedure": [
+    "Search the site and the national AI or algorithm register, if one exists, for the office's AI uses.",
+    "In the methodology of two releases most likely to use ML (classification coding, nowcasts, imputation), look for a statement of the method and its checks.",
+    "If G1 found a chatbot, record whether it says it is AI, shows sources and states its limits.",
+    "Do the second pass on each quote."
+   ],
+   "status_rules": {
+    "pass": "A public register or list of the office's AI uses exists, or every AI use found is disclosed in its methodology and any assistant labels its answers and shows sources.",
+    "partial": "Some AI uses are disclosed and others found are not, or an assistant does not label answers or show sources.",
+    "fail": "The office uses AI in public outputs (found in S10 or G1) with no disclosure.",
+    "could_not_check": "Pages could not be loaded.",
+    "not_applicable": "No AI use found in S10 or G1: nothing to disclose. Raise as a mission question."
+   },
+   "measurement_keys": [
+    "register_url",
+    "uses_listed",
+    "uses_found_undisclosed",
+    "methodology_disclosures",
+    "assistant_labels_answers",
+    "assistant_shows_sources"
+   ],
+   "points_to_components": [
+    0,
+    8
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.1",
+   "notes": "Run after S10 and G1. Pillar I: desk signal only.",
+   "frameworks": [
+    "SPEED P.6 (level 10: public register)",
+    "CCSA R.13, R.20",
+    "UNECE HLG-MOS GenAI risk: reliability, traceability and transparency",
+    "AI4Data cookbook ch. 8 Govern"
+   ]
+  },
+  {
+   "id": "S10",
+   "family": "institutional_signals",
+   "dimension": "1.3",
+   "name": "AI work in practice",
+   "question": "What AI or machine-learning work has the office made public, and has any of it reached regular production?",
+   "method": [
+    "L",
+    "H"
+   ],
+   "where_to_look": [
+    "News, innovation lab or data science unit pages, annual report",
+    "Methodology notes and working papers; conference papers (IAOS, UNECE, ISI, regional statistics weeks)",
+    "Partner pages: PARIS21, UNSD, regional commissions, Bank and donor projects",
+    "Code repositories found in S12"
+   ],
+   "procedure": [
+    "List each AI or ML project found: what it does, the GSBPM phase it supports, stage (idea, pilot, production) and source.",
+    "Count a use as production only when a regular release states that it uses the method.",
+    "Note any stated selection criteria, business case or evaluation of a project."
+   ],
+   "status_rules": {
+    "pass": "At least one AI or ML use is in regular production, documented in a release or methodology.",
+    "partial": "Pilots or experiments are published but none is stated to be in production.",
+    "fail": "No AI or ML work found after the known paths, the site search and a web search.",
+    "could_not_check": "Sources could not be read."
+   },
+   "measurement_keys": [
+    "projects",
+    "in_production",
+    "pilots",
+    "gsbpm_phases",
+    "selection_or_evaluation_stated"
+   ],
+   "points_to_components": [
+    0,
+    8
+   ],
+   "default_severity_if_fail": "low",
+   "since": "1.1",
+   "notes": "Pillar I: desk signal only. How projects are chosen, justified and moved to production is a mission question (SPEED D.1 to D.4).",
+   "frameworks": [
+    "SPEED D.1, D.2, D.3, D.4",
+    "WBG framework: adoption and maturity",
+    "CCSA R.34"
+   ]
+  },
+  {
+   "id": "S11",
+   "family": "institutional_signals",
+   "dimension": "1.2",
+   "name": "Data access mandate",
+   "question": "Does the statistics law let the office obtain administrative and other non-survey data, and are its data-sharing agreements public?",
+   "method": [
+    "L",
+    "H"
+   ],
+   "where_to_look": [
+    "Statistics law found in S3: sections on access to administrative records, obligation to supply data, confidentiality",
+    "Pages on memoranda of understanding or data-sharing agreements; annual report; national data strategy or data governance law"
+   ],
+   "procedure": [
+    "In the statistics law, quote the section that gives (or limits) access to administrative data held by other bodies, and any mention of private or new data sources.",
+    "List data-sharing agreements named on the office's sites or reports (partner, data, year).",
+    "Do the second pass on each quote; legal reading always needs staff review."
+   ],
+   "status_rules": {
+    "pass": "The law gives the office explicit access to administrative data, and data-sharing agreements are listed publicly.",
+    "partial": "Explicit access in law but no agreements listed, or agreements listed but the law is silent or limited.",
+    "fail": "The law is silent on or restricts access to non-survey data and no agreements are named.",
+    "could_not_check": "The law text could not be read (S3 could not check), or only an older version was found."
+   },
+   "measurement_keys": [
+    "law_section",
+    "admin_data_access",
+    "private_data_mentioned",
+    "agreements_listed",
+    "agreements"
+   ],
+   "points_to_components": [
+    0
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.1",
+   "notes": "Pillar I: desk signal only. Whether data holders comply is a mission question.",
+   "frameworks": [
+    "SPEED P.1, P.2",
+    "SPEED S.3"
+   ]
+  },
+  {
+   "id": "S12",
+   "family": "institutional_signals",
+   "dimension": "1.6",
+   "name": "Open-source code",
+   "question": "Does the office publish code or take part in shared open-source tools for statistics?",
+   "method": [
+    "M",
+    "L"
+   ],
+   "where_to_look": [
+    "Links to GitHub, GitLab or other code hosts on the office's sites",
+    "A web search and a code-host search for the office's name and short name",
+    "Membership or contributions named in shared tool communities (SDMX, Open SDG, NADA, Survey Solutions, .Stat Suite, R or Python packages)"
+   ],
+   "procedure": [
+    "Find any code organisation or account the office runs; confirm it is the office's (linked from its site or named in its README).",
+    "Record public repositories, the latest commit date and any licence.",
+    "List shared open-source tools the office says it uses or contributes to."
+   ],
+   "status_rules": {
+    "pass": "The office runs a public code account with a repository updated in the last two years, or is named as a contributor to a shared open-source tool.",
+    "partial": "Only an inactive account, or open-source tools used but no contribution or code published.",
+    "fail": "No code or open-source participation found after the known paths and the searches.",
+    "could_not_check": "Code hosts or the office's pages could not be reached."
+   },
+   "measurement_keys": [
+    "code_accounts",
+    "repositories",
+    "latest_commit",
+    "licences",
+    "shared_tools"
+   ],
+   "points_to_components": [
+    0,
+    7
+   ],
+   "default_severity_if_fail": "low",
+   "since": "1.1",
+   "notes": "Pillar I: desk signal only.",
+   "frameworks": [
+    "SPEED E.3 (shared code as evidence)",
+    "CCSA R.27, R.30, R.34",
+    "AI4Data cookbook ch. 9 Sustain"
+   ]
+  },
+  {
+   "id": "S13",
+   "family": "estate",
+   "dimension": "1.4",
+   "name": "Accessibility",
+   "question": "Can people who use screen readers or keyboards use the main site and data pages, and do charts have a table or text alternative?",
+   "method": [
+    "M",
+    "L"
+   ],
+   "where_to_look": [
+    "Home page, catalog search results page, and one flagship indicator or table page with a chart (from Q7 or G3)",
+    "An accessibility statement on the main site"
+   ],
+   "procedure": [
+    "Run tools/pagecheck.py a11y on the three pages (on saved copies from the cloud browser where the content needs JavaScript). It records page language, title, images without alt text, form fields and search boxes without a label, links and buttons without text, heading structure, and charts with no text alternative.",
+    "On the chart page, read whether each chart offers a data table, a download or a text description beside it.",
+    "In the cloud browser, reach the catalog search box with the Tab key and run a search with Enter; record whether it worked.",
+    "Look for an accessibility statement; record its address and date.",
+    "Grade with tools/pagecheck.py a11y-grade, or by the status rules on the six criteria: language set, fields labelled, 90 percent of images with alt text, headings present, chart alternative, keyboard search."
+   ],
+   "status_rules": {
+    "pass": "All six criteria are met on every page checked.",
+    "partial": "One or two criteria are not met.",
+    "fail": "Three or more criteria are not met.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "pages_checked",
+    "criteria_failed",
+    "images_missing_alt",
+    "unlabelled_fields",
+    "charts_without_alternative",
+    "keyboard_search_ok",
+    "accessibility_statement"
+   ],
+   "points_to_components": [
+    7,
+    2
+   ],
+   "default_severity_if_fail": "medium",
+   "protocol_file": "protocols/s13-accessibility.md",
+   "since": "1.2",
+   "notes": "A spot check against WCAG 2.1 success criteria 1.1.1, 1.3.1, 2.1.1, 2.4.2, 3.1.1 and 4.1.2, not a conformance audit. The same page structure that helps screen readers helps AI agents read the page.",
+   "frameworks": [
+    "WCAG 2.1 (W3C), spot check of level A and AA criteria",
+    "AI4Data AI-ready data framework: Inclusive",
+    "SPEED En.6 (dissemination platform)"
+   ]
+  },
+  {
+   "id": "S14",
+   "family": "estate",
+   "dimension": "1.4",
+   "name": "Low bandwidth",
+   "question": "Can the main pages and a typical download be used on a slow mobile connection?",
+   "method": [
+    "M"
+   ],
+   "where_to_look": [
+    "The three pages from S13",
+    "One typical download: the headline CPI or labour force table file from Q7 or A2"
+   ],
+   "procedure": [
+    "Run tools/pagecheck.py weight on the three pages: total bytes, number of requests, compression of text resources, mobile layout (viewport), largest resource, and estimated load time on the kit's slow mobile profile (1.6 Mbit/s, 150 ms round trip). If the page needs JavaScript or the probe is blocked, read transferred bytes in the cloud browser and record retrieved_via headless_browser.",
+    "For the download, record file size and format, whether the size is shown before downloading, and whether a lighter option exists (CSV beside Excel, a filtered extract, a compressed file, or an API query for a subset).",
+    "Grade with tools/pagecheck.py weight-grade, or by the status rules."
+   ],
+   "status_rules": {
+    "pass": "Every page is 2 MB or less and loads in an estimated 10 seconds or less, text is compressed, the pages have a mobile layout, and the download shows its size or offers a lighter option.",
+    "partial": "A page between 2 and 5 MB or 10 and 30 seconds, text not compressed, no mobile layout, or a download that shows no size and offers no lighter option.",
+    "fail": "A main page over 5 MB or over an estimated 30 seconds.",
+    "could_not_check": "The page or service could not be loaded by any allowed route (direct request, cloud browser, headless browser, stored copy) after the known paths and the site search were tried. Never report this as missing."
+   },
+   "measurement_keys": [
+    "pages_checked",
+    "max_page_bytes",
+    "max_estimated_seconds",
+    "compressed",
+    "viewport",
+    "download_size_shown",
+    "lighter_option"
+   ],
+   "points_to_components": [
+    7,
+    2
+   ],
+   "default_severity_if_fail": "medium",
+   "protocol_file": "protocols/s14-low-bandwidth.md",
+   "since": "1.2",
+   "notes": "The estimate is a fixed formula so runs compare: round trip times (2 plus one per 6 requests) plus bytes at 1.6 Mbit/s. It is not a field measurement.",
+   "frameworks": [
+    "AI4Data AI-ready data framework: Inclusive",
+    "SPEED En.6 (dissemination platform)"
+   ]
+  },
+  {
+   "id": "T1",
+   "family": "standards_adoption",
+   "dimension": "2.1",
+   "name": "Standards and methods in use (SPI 5.2)",
+   "question": "Which international statistical standards and methods does the national system use, as scored by the World Bank SPI (dimension 5.2: national accounts, base years, classifications, government finance, monetary statistics, business process)?",
+   "method": [
+    "M"
+   ],
+   "where_to_look": [
+    "SPI data file (worldbank/SPI on GitHub, 03_output_data/SPI_index.csv), columns SPI.D5.2.1.SNAU to SPI.D5.2.10.GSBP, latest year with values",
+    "The office's own methodology pages, to confirm or contest any item scored 0 or 0.5"
+   ],
+   "procedure": [
+    "Run tools/opscheck.py spi-standards --iso3 ISO3 (fetches the SPI file or reads --csv). It records the ten items for the latest year and the two years before, the file's sha256 and a stored copy.",
+    "For each item scored 0 or 0.5, look on the office's site for its own statement (for example the CPI base period printed in the latest CPI release) and add it as evidence. Where the office's page contradicts the SPI score, keep both and raise an inconsistency finding; do not change the SPI value.",
+    "Grade with the status rules; opscheck.py prints the grade."
+   ],
+   "status_rules": {
+    "pass": "8 or more of the 10 items score 1 and none scores 0.",
+    "partial": "Fewer than 8 items score 1, or 1 to 3 items score 0.",
+    "fail": "4 or more items score 0.",
+    "could_not_check": "The SPI file could not be read by any route, or the country has no SPI values for these items. Never report this as missing."
+   },
+   "measurement_keys": [
+    "spi_year",
+    "items",
+    "count_full",
+    "count_half",
+    "count_zero",
+    "count_missing",
+    "office_statements"
+   ],
+   "points_to_components": [
+    0,
+    5
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.3",
+   "notes": "SPI scores lag about a year and score the whole national system, not only the office. Item meanings and the offer for each item scored below 1 are in spec/standards.json. Every evidence record keeps a rerun block (R-EVID-8): the exact request or command, the rule version applied and the extracted values, plus a stored copy and its sha256, so a reviewer can rerun the check and get the same status.",
+   "frameworks": [
+    "World Bank Statistical Performance Indicators, dimension 5.2 (standards and methods)",
+    "SPEED En.2 (metadata and data standards)"
+   ]
+  },
+  {
+   "id": "T2",
+   "family": "standards_adoption",
+   "dimension": "2.2",
+   "name": "IMF data dissemination standard",
+   "question": "Does the country take part in the IMF data standards (e-GDDS, SDDS or SDDS Plus), and does its National Summary Data Page (NSDP) load and carry current data?",
+   "method": [
+    "M",
+    "L"
+   ],
+   "where_to_look": [
+    "SPI data file, column SPI.D2.1.GDDS (1 SDDS or SDDS Plus, 0.5 e-GDDS, 0 none)",
+    "IMF Dissemination Standards Bulletin Board country page",
+    "The NSDP link on the office's site or the bulletin board",
+    "The office's statistics strategy, for plans to move to SDDS"
+   ],
+   "procedure": [
+    "Run tools/opscheck.py spi-standards (the same run as T1 records SPI.D2.1.GDDS).",
+    "Open the NSDP from the office's site or the bulletin board. Record whether it loads, the latest period shown for two headline categories (CPI and GDP), and whether it offers SDMX.",
+    "Quote any plan in the statistics strategy to subscribe to SDDS or SDDS Plus."
+   ],
+   "status_rules": {
+    "pass": "SDDS or SDDS Plus subscriber, and the NSDP loads with data no older than the standard's periodicity allows.",
+    "partial": "e-GDDS participant; or SDDS subscriber whose NSDP does not load or is out of date.",
+    "fail": "No participation in any IMF data standard.",
+    "could_not_check": "Neither the SPI file nor the bulletin board could be read. Never report this as missing."
+   },
+   "measurement_keys": [
+    "standard",
+    "spi_d2_1",
+    "spi_year",
+    "nsdp_url",
+    "nsdp_loads",
+    "nsdp_latest_cpi",
+    "nsdp_latest_gdp",
+    "nsdp_sdmx",
+    "sdds_plan"
+   ],
+   "points_to_components": [
+    0,
+    7
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.3",
+   "notes": "The status rules follow the SPI scoring (SDDS 1, e-GDDS 0.5). A loading, current NSDP is what a machine user sees. Every evidence record keeps a rerun block (R-EVID-8): the exact request or command, the rule version applied and the extracted values, plus a stored copy and its sha256, so a reviewer can rerun the check and get the same status.",
+   "frameworks": [
+    "IMF Data Standards Initiatives (e-GDDS, SDDS, SDDS Plus)",
+    "World Bank SPI indicator 2.1 (data releases)"
+   ]
+  },
+  {
+   "id": "T3",
+   "family": "standards_adoption",
+   "dimension": "2.4",
+   "name": "SDMX publication and DSD alignment",
+   "question": "Does the office publish data in SDMX, through a service or in files, and do its data structures follow a global data structure definition such as the SDG DSD?",
+   "method": [
+    "M"
+   ],
+   "where_to_look": [
+    "SDMX REST paths on every portal host: /rest/dataflow, /sdmx/rest/dataflow, /ws/public/sdmxapi/rest/dataflow (probe.py --api already tries the first)",
+    "The NSDP (often SDMX-backed)",
+    "SDG reporting repositories (Open SDG sites keep SDMX-ML inputs and a DSD file)",
+    "Data portal export menus"
+   ],
+   "procedure": [
+    "For each SDMX service or file found, run tools/opscheck.py sdmx PATH_OR_URL. It parses SDMX-ML 2.1 structure and data messages, lists data structures, dataflows and code lists by maintenance agency, and compares each DSD's dimensions with the global DSDs in spec/standards.json.",
+    "Record whether the SDMX is served by a live service run by the office, published as files, or only exists on a partner's platform.",
+    "Grade with the status rules; opscheck.py prints the grade from the analysis and the flags --service and --third-party."
+   ],
+   "status_rules": {
+    "pass": "A live SDMX service run by the office answers, and at least one dataflow uses a global DSD or a national DSD whose dimensions match a global DSD.",
+    "partial": "SDMX is published only as files, or only on a partner's platform, or the service uses national DSDs that match no global DSD.",
+    "fail": "No SDMX publication found after the known paths, the NSDP, the SDG platform and a web search.",
+    "could_not_check": "SDMX hosts refused every allowed route. Never report this as missing."
+   },
+   "measurement_keys": [
+    "sources",
+    "service_live",
+    "third_party_only",
+    "dsds",
+    "global_match",
+    "agencies",
+    "dataflows"
+   ],
+   "points_to_components": [
+    7,
+    2
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.3",
+   "notes": "Alignment is a dimension-set comparison, so it is the same on every run. A DSD maintained by the office but copied from a global one counts as aligned and is reported as such. Every evidence record keeps a rerun block (R-EVID-8): the exact request or command, the rule version applied and the extracted values, plus a stored copy and its sha256, so a reviewer can rerun the check and get the same status.",
+   "frameworks": [
+    "SDMX 2.1 and SDG data structure definition (IAEG-SDGs)",
+    "IMF StatGPT: AI-ready data models (SDMX structures)",
+    "CCSA R.2 (standard taxonomies and versioned code lists)"
+   ]
+  },
+  {
+   "id": "T4",
+   "family": "standards_adoption",
+   "dimension": "2.1",
+   "name": "Classification versions",
+   "question": "Which version of each international classification do the office's metadata and data structures name for prices, labour and national accounts, and are any of them superseded?",
+   "method": [
+    "M",
+    "L"
+   ],
+   "where_to_look": [
+    "DDI export of the latest labour force survey (M2 sample)",
+    "The latest CPI release or methodology note",
+    "National accounts methodology note or GDP release"
+   ],
+   "procedure": [
+    "Save each source as text or XML in snapshots/, then run tools/opscheck.py classif --domain prices=FILE --domain labour=FILE --domain national_accounts=FILE. It matches the patterns in spec/standards.json (ISIC, ISCO, COICOP, ICSE, ICLS labour framework, SNA, ISCED, CPC, BPM) and marks each match current, previous or superseded by the kit's dated table.",
+    "Do not scan the code lists of a DSD copied from a global DSD (for example the SDG DSD): they list every version the global structure allows, such as ISCO-08 and ISCO-88 together, so they show capability, not use. Scan the office's own metadata and releases.",
+    "Where a source was read only in part, say so in the evidence note and keep the domain as read in part.",
+    "A reading by a language model (L) of a PDF is allowed when no text copy can be saved; then quote the passage."
+   ],
+   "status_rules": {
+    "pass": "Every domain checked names a current or previous version and none names a superseded one.",
+    "partial": "A domain names a superseded version, names a classification without its version, or names none while another domain does.",
+    "fail": "No domain checked names any international classification although the series need them.",
+    "could_not_check": "No source for any domain could be read. Never report this as missing."
+   },
+   "measurement_keys": [
+    "domains",
+    "matches",
+    "superseded",
+    "unversioned",
+    "read_in_part"
+   ],
+   "points_to_components": [
+    5,
+    0
+   ],
+   "default_severity_if_fail": "low",
+   "since": "1.3",
+   "notes": "Goes further than M4: M4 asks whether classifications are named; T4 asks which version, domain by domain. The version table carries the date it was set and needs a yearly review. Every evidence record keeps a rerun block (R-EVID-8): the exact request or command, the rule version applied and the extracted values, plus a stored copy and its sha256, so a reviewer can rerun the check and get the same status.",
+   "frameworks": [
+    "UN international statistical classifications (ISIC, ISCO, COICOP, ICSE, CPC, ISCED)",
+    "System of National Accounts",
+    "CCSA R.2 (standard taxonomies and versioned code lists)"
+   ]
+  },
+  {
+   "id": "T5",
+   "family": "standards_adoption",
+   "dimension": "1.4",
+   "name": "Platform lifecycle",
+   "question": "Is each data platform in the estate on a supported version, and where one is at end of life, is a supported replacement live and holding the data?",
+   "method": [
+    "M"
+   ],
+   "where_to_look": [
+    "The estate (C1) and its platform fingerprints (probe.py)",
+    "spec/platforms.json, the kit's dated lifecycle table"
+   ],
+   "procedure": [
+    "Run tools/opscheck.py lifecycle PROFILE. It matches each portal's platform name and version against spec/platforms.json and lists supported, end-of-life and unknown platforms, and whether each end-of-life platform has a live replacement in the estate with the same role.",
+    "Confirm unknown platforms by hand; leave them unknown rather than guess."
+   ],
+   "status_rules": {
+    "pass": "No data platform is at end of life.",
+    "partial": "An end-of-life platform is still linked, but a supported platform with the same role is live and not empty.",
+    "fail": "A data platform at end of life has no live, non-empty replacement with the same role.",
+    "could_not_check": "No platform in the estate could be identified. Never report this as missing."
+   },
+   "measurement_keys": [
+    "supported",
+    "end_of_life",
+    "unknown",
+    "replacements"
+   ],
+   "points_to_components": [
+    7,
+    2
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.3",
+   "notes": "S4 notes end-of-life software as one sign of platform health; T5 turns it into a migration status that fixes the timing and size of tool support. Every evidence record keeps a rerun block (R-EVID-8): the exact request or command, the rule version applied and the extracted values, plus a stored copy and its sha256, so a reviewer can rerun the check and get the same status.",
+   "frameworks": [
+    "SPEED En.10 (infrastructure resilience)",
+    "AI4Data operational playbook, component 7 (tool implementation)"
+   ]
+  },
+  {
+   "id": "I1",
+   "family": "investment",
+   "dimension": "1.5",
+   "name": "Statistics plan cycle",
+   "question": "Where is the country in its statistics plan (NSDS) cycle: when does the current plan end, when is its mid-term review, and is it funded and under implementation?",
+   "method": [
+    "M",
+    "L"
+   ],
+   "where_to_look": [
+    "The plan itself (S1)",
+    "PARIS21 NSDS status page",
+    "SPI data file, SPI.D5.5.DIFI (dimension 5.5, finance)",
+    "UN SDG database, series SG_STT_NSDSFND (17.18.3)"
+   ],
+   "procedure": [
+    "Quote the plan's period. Convert fiscal years to dates (the office's fiscal year start goes in the record).",
+    "Run tools/opscheck.py nsds --start YYYY-MM-DD --end YYYY-MM-DD --audit-date YYYY-MM-DD [--funded 1|0] [--midterm YYYY-MM-DD]. It computes months left, the mid-term point (the plan's halfway date unless a date is quoted), and the design window for the next plan (18 months before the end).",
+    "Record the SPI finance value and SG_STT_NSDSFND where they can be read."
+   ],
+   "status_rules": {
+    "pass": "A plan is in force on the audit date with more than 24 months left, and a published source shows it funded and under implementation.",
+    "partial": "A plan is in force but 24 months or less remain, or no source shows it funded.",
+    "fail": "No plan is in force on the audit date.",
+    "could_not_check": "No plan or plan status could be read. Never report this as missing."
+   },
+   "measurement_keys": [
+    "plan",
+    "start",
+    "end",
+    "months_left",
+    "midterm_point",
+    "next_design_window",
+    "funded_source",
+    "spi_d5_5"
+   ],
+   "points_to_components": [
+    4,
+    1
+   ],
+   "default_severity_if_fail": "medium",
+   "since": "1.3",
+   "notes": "The status describes where the plan stands, not how well the office runs it. The dates tell staff when support can be built into the plan: a mid-term review or the design of the next plan. Every evidence record keeps a rerun block (R-EVID-8): the exact request or command, the rule version applied and the extracted values, plus a stored copy and its sha256, so a reviewer can rerun the check and get the same status.",
+   "frameworks": [
+    "PARIS21 NSDS guidelines",
+    "SDG indicator 17.18.3",
+    "SPEED S.4 (sustainable financing)"
+   ]
+  },
+  {
+   "id": "I2",
+   "family": "investment",
+   "dimension": "1.5",
+   "name": "World Bank financing for statistics",
+   "question": "Does a World Bank operation finance the national statistical system now or in the pipeline, and when does it close?",
+   "method": [
+    "M"
+   ],
+   "where_to_look": [
+    "World Bank projects API: search.worldbank.org/api/v2/projects, by country code, all active and pipeline projects, with the objective (pdo) and abstract",
+    "World Bank documents API (search.worldbank.org/api/v2/wds): the appraisal or program document of each screen candidate, as plain text",
+    "Project pages for any match"
+   ],
+   "procedure": [
+    "Stage 1, project text. Run tools/opscheck.py wbprojects --iso2 CC --audit-date YYYY-MM-DD. It pages through every active and pipeline project, keeps the name, objective (pdo) and abstract, and stores each response with its sha256. If the API is refused, open the same query in the browser, save what it shows (fl=id,pdo adds the objective) and run with --json FILE.",
+    "Stage 2, screen. The tool labels each project with the fixed patterns in spec/standards.json (wb_patterns) and scores its text against the fixed seed descriptions (wb_screen) with a stdlib TF-IDF cosine. A project is a candidate when its score reaches the cutoff for that backend or a pattern matches. Scores, cutoff and candidates are stored as i2-screen.json. A neural screen can replace the lexical one with --vectors FILE (embeddings made elsewhere, model named in the file; the cutoff for that model must be set in wb_screen.thresholds).",
+    "Stage 3, document reading, only for candidates and for projects with no text. Find the appraisal or program document with the documents API (wb_screen.documents_api), read it, and record one verdict per document in a verdicts file: statistics, data_component or none, with an exact quoted passage, where it is, the amount if given, whether the office is named, and who read it. Save the document text in snapshots/ and give doc_snapshot and doc_sha256 when you can; the passage is then checked against it on every rerun. Run wbprojects again with --verdicts FILE. A verdict overrides the pattern label for that project.",
+    "The verdicts file is a cache: a later audit reuses a verdict when the document is the same (sha256, or URL and date), so each document is read once. Verdicts stay needs_review until a staff member fills reviewed_by.",
+    "Check the cutoff with tools/opscheck.py wbcalibrate --json FILE --labels CSV on a set labelled by staff from several countries; raise or lower wb_screen.thresholds with a new set_on date. Until that is done, say in the result that the cutoff is provisional.",
+    "Note regional operations that include the country under project pages, when found."
+   ],
+   "status_rules": {
+    "pass": "An active statistics operation has more than 18 months to closing.",
+    "partial": "An active statistics operation closes within 18 months; or statistics are financed only in the pipeline; or only data components of other operations were found.",
+    "fail": "No active or pipeline operation finances statistics or data systems.",
+    "could_not_check": "The projects API could not be read by any route. Never report this as missing."
+   },
+   "measurement_keys": [
+    "active_total",
+    "pipeline_total",
+    "statistics_ops",
+    "data_components",
+    "nearest_close",
+    "last_closed_statistics_op",
+    "screen_backend",
+    "screen_threshold",
+    "screen_candidates",
+    "documents_read",
+    "not_read"
+   ],
+   "points_to_components": [
+    0,
+    4
+   ],
+   "default_severity_if_fail": "low",
+   "since": "1.3",
+   "notes": "The status describes financing coverage, not the office's performance. Closing dates in the projects API can lag; the record keeps the date as published. Every evidence record keeps a rerun block (R-EVID-8): the exact request or command, the rule version applied and the extracted values, plus a stored copy and its sha256, so a reviewer can rerun the check and get the same status. The screen exists because title patterns miss projects whose wording they do not list and the API's sector and theme codes are often empty; it costs nothing for stages 1 and 2 and one document reading per candidate for stage 3.",
+   "frameworks": [
+    "World Bank projects and operations data",
+    "SPEED S.4 (sustainable financing)"
+   ]
+  },
+  {
+   "id": "I3",
+   "family": "investment",
+   "dimension": "1.6",
+   "name": "Donor financing for statistics",
+   "question": "Which donors have committed aid to statistical capacity building (CRS purpose code 16062) for the country in the last three reported years?",
+   "method": [
+    "M"
+   ],
+   "where_to_look": [
+    "OECD Creditor Reporting System, dataflow OECD.DCD.FSD DSD_CRS@DF_CRS, purpose 16062",
+    "CRS bulk files on the OECD site",
+    "PARIS21 PRESS country figures",
+    "The office's plan or annual report, for partners and amounts"
+   ],
+   "procedure": [
+    "Run tools/opscheck.py crs --iso3 ISO3. It reads the CRS data structure, builds the query for recipient and purpose 16062, stores the response and sums commitments by donor and year. If the API is refused, download the CRS extract by hand and run opscheck.py crs --csv FILE.",
+    "Record the latest CRS year available; CRS lags a year or more."
+   ],
+   "status_rules": {
+    "pass": "Two or more donors committed to purpose 16062 in the last three reported years.",
+    "partial": "One donor committed, or commitments stopped in the latest reported year.",
+    "fail": "No commitments to purpose 16062 in the last three reported years.",
+    "could_not_check": "The CRS could not be read by any route. Never report this as missing."
+   },
+   "measurement_keys": [
+    "crs_years",
+    "donors",
+    "commitments_by_donor",
+    "total_commitments",
+    "latest_year"
+   ],
+   "points_to_components": [
+    0
+   ],
+   "default_severity_if_fail": "low",
+   "since": "1.3",
+   "notes": "Purpose 16062 misses statistics work inside sector projects, so a fail means no dedicated aid, not no support. Read with I2 and S6. Every evidence record keeps a rerun block (R-EVID-8): the exact request or command, the rule version applied and the extracted values, plus a stored copy and its sha256, so a reviewer can rerun the check and get the same status. Purpose 16062 depends on donors coding statistics correctly. The I2 screen can be applied to CRS project titles and descriptions of other purpose codes to find statistics work coded elsewhere; this is not built in kit 1.3.",
+   "frameworks": [
+    "OECD DAC Creditor Reporting System (purpose 16062)",
+    "PARIS21 Partner Report on Support to Statistics (PRESS)",
+    "SPEED S.3 (partnerships) and S.4 (financing)"
+   ]
+  }
+ ]
+}

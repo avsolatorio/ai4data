@@ -1,0 +1,23 @@
+{
+ "documents_query": "fixture",
+ "verdicts": [
+  {
+   "id": "P5",
+   "doc_url": "https://example.org/P5.txt",
+   "doc_snapshot": "fixtures/wb_doc_P5.txt",
+   "doc_sha256": "8e77dfccb3fe84de0ae9e26fc15a856ac0199ca1192af70cf9eb6ee73a611c92",
+   "verdict": "statistics",
+   "passage": "finance the national statistics office to run the labour force survey every quarter",
+   "reader": "fixture",
+   "needs_review": true
+  },
+  {
+   "id": "P2",
+   "doc_url": "https://example.org/P2.txt",
+   "verdict": "none",
+   "passage": "broadband only (fixture)",
+   "reader": "fixture",
+   "needs_review": true
+  }
+ ]
+}

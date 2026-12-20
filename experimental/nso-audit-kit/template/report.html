@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="An interactive internal audit report on a national statistical office's public data, built from an evidence profile. Readers filter findings by framework dimension, open an evidence drawer for each finding, and see the office's portals, external scores, matched support offers and open questions. Clean white page with a green band and status colours, like a product changelog or audit dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f5ee);--soft:light-dark(#4a4d57,#a9bcb1);
+--mist:light-dark(#eafaf2,#0e2419);--line:light-dark(#dfe4e1,#1f3a2c);--card:light-dark(#ffffff,#0b1d14);
+--green:#00a862;--band:light-dark(#00a862,#00804b);--onband:#ffffff;
+--pass:light-dark(#00a862,#2fd38c);--partial:light-dark(#b97800,#f0b43c);--fail:light-dark(#cf3b3b,#ff7676);--cnc:light-dark(#9aa1a7,#5f7368)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
+h2{font-size:clamp(24px,3vw,34px);margin-bottom:8px}
+h3{font-size:19px}
+a{color:inherit;text-underline-offset:3px}
+p{margin:0 0 10px;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.draft{background:var(--ink);color:var(--bg);padding:10px max(5vw,16px);font-size:14px;font-weight:500}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line)}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--green)}
+.meta{color:var(--soft);font-size:14px;margin-bottom:18px}
+.lede{font-size:18px;max-width:62ch;margin-top:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.figs div{padding:12px 12px 0 0}
+.figs b{display:block;font:700 clamp(28px,3.4vw,40px)/1 "Space Grotesk",sans-serif}
+.figs span{font-size:13px;color:var(--soft)}
+@media(max-width:520px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.map{background:var(--band);color:var(--onband);border-radius:14px;padding:18px}
+.map h3{margin-bottom:4px}
+.map .sub{font-size:14px;opacity:.9;margin-bottom:12px}
+.pill{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px;text-align:left;color:inherit;font:inherit;cursor:pointer;min-height:44px}
+.tile:hover,.tile:focus-visible{background:rgba(255,255,255,.22);outline:2px solid #fff;outline-offset:1px}
+.tile .n{font-size:13px;font-weight:600}
+.tile .h{font-size:13px;opacity:.92;line-height:1.35;margin:3px 0 7px}
+.seg{display:flex;height:8px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.2)}
+.seg i{display:block;height:100%}
+.tile .seg i.pass{background:#fff}.tile .seg i.partial{background:rgba(255,255,255,.6)}.tile .seg i.fail{background:#0b0b10}.tile .seg i.could_not_check{background:transparent}
+.key{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-top:10px;opacity:.95}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;border:1px solid rgba(255,255,255,.6)}
+.alt{background:var(--mist)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:6px 0 6px}
+button.card{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+button.card:hover,button.card:focus-visible{border-color:var(--green);outline:none;box-shadow:0 0 0 2px var(--green)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px}
+.tag{padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.tag.sev-high{color:var(--fail);border-color:currentColor}.tag.sev-medium{color:var(--partial);border-color:currentColor}
+.tag.strength{color:var(--pass);border-color:currentColor}
+.offer{margin-top:10px;font-size:14px;color:var(--soft)}
+.offer b{color:var(--ink);font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filters button,.filters select,.filters input{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.filters input{border-radius:10px;flex:1 1 220px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font-size:14px;color:var(--soft);margin-bottom:10px}
+.dimhead{margin:26px 0 10px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.dimhead p{margin:0;color:var(--soft);font-size:15px}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar{height:22px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--soft)}
+.row.me .bar i{background:var(--green)}.row.me{font-weight:600}
+.status{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;color:#fff;white-space:nowrap}
+.st-pass,.st-ok{background:var(--pass)}.st-partial,.st-empty{background:var(--partial)}.st-fail,.st-error,.st-unreachable{background:var(--fail)}
+.st-could_not_check,.st-js_only,.st-not_checked,.st-not_applicable,.st-robots_blocked{background:var(--cnc)}
+.est{display:grid;gap:10px}
+.est .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.est .u{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:13px}
+.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere}
+.drawer{position:fixed;inset:0;display:none;z-index:20}
+.drawer.open{display:block}
+.drawer .shade{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.drawer .panel{position:absolute;top:0;right:0;bottom:0;width:min(640px,100%);background:var(--bg);overflow-y:auto;padding:22px max(4vw,18px) 40px;border-left:1px solid var(--line)}
+.drawer .close{float:right;font:inherit;min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.panel h3{margin:18px 0 6px;font-size:17px}
+.ev{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;font-size:14px}
+.ev q{display:block;font-style:normal;border-left:3px solid var(--green);padding-left:10px;margin:8px 0}
+.ev .k{color:var(--soft);font-size:13px}
+.ev pre{white-space:pre-wrap;font-size:12.5px;margin:6px 0 0;background:var(--mist);padding:8px;border-radius:6px}
+ul.plain{padding-left:18px;margin:0}ul.plain li{margin:6px 0}
+.lim{border-left:3px solid var(--partial);padding-left:12px}
+footer{font-size:13px;color:var(--soft)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.5em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="draft" id="banner">Internal draft. Not reviewed. Do not share outside the AI4Data team.</div>
+<nav class="scroll" aria-label="Sections">
+<a href="#overview">Overview</a><a href="#top">Top findings</a><a href="#findings">All findings</a><a href="#estate">Portals</a><a href="#scores">External scores</a><a href="#offers">Support offers</a><a href="#checks">Checks</a><a href="#questions">Mission questions</a><a href="#limits">Not verified</a><a href="#method">Method</a>
+</nav>
+
+<section class="band" id="overview"><div class="wrap hero">
+ <div>
+  <div class="meta" id="meta">Loading the audit…</div>
+  <h1 id="headline">Pre-mission audit</h1>
+  <p class="lede" id="lede"></p>
+  <div class="figs" id="figs"></div>
+ </div>
+ <div class="map" aria-labelledby="maph">
+  <h3 id="maph">Checks by framework dimension</h3>
+  <div class="sub">Each bar shows the checks run for that dimension. Choose a dimension to see its findings.</div>
+  <div class="pill" id="tiles"></div>
+  <div class="key"><span><i style="background:#fff"></i>Pass</span><span><i style="background:rgba(255,255,255,.6)"></i>Partial</span><span><i style="background:#0b0b10"></i>Fail</span><span><i></i>Could not check</span></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="top"><div class="wrap">
+ <h2>What matters most</h2>
+ <p>High-severity gaps and the office's strengths. Each opens its evidence.</p>
+ <div class="grid2" id="topcards"></div>
+</div></section>
+
+<section class="band" id="findings"><div class="wrap">
+ <h2>All findings</h2>
+ <p>Each finding states what was seen, what we recommend and which AI4Data support fits. Open one to see every piece of evidence behind it.</p>
+ <div class="filters" role="group" aria-label="Filter findings">
+  <select id="fdim" aria-label="Dimension"></select>
+  <select id="fsev" aria-label="Severity"><option value="">Any severity</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="none">Strengths</option></select>
+  <input id="fq" type="search" placeholder="Search findings" aria-label="Search findings">
+ </div>
+ <div class="count" id="fcount"></div>
+ <div id="flist"></div>
+</div></section>
+
+<section class="band alt" id="estate"><div class="wrap">
+ <h2 id="esth">Public portals</h2>
+ <p>Every portal the audit found, with its software and what happened when it was read.</p>
+ <div class="est grid2" id="estlist"></div>
+</div></section>
+
+<section class="band" id="scores"><div class="wrap">
+ <h2>External scores</h2>
+ <p id="scorelede">Scores from outside sources, with their year and where the figure came from.</p>
+ <div class="grid2">
+  <div class="card"><h3 id="peerh">Compared with peers</h3><div class="rows" id="peers" style="margin-top:12px"></div><p class="count" id="peernote" style="margin-top:10px"></p></div>
+  <div class="card scroll"><table class="stack" id="scoretab"><thead><tr><th>Source</th><th>Value</th><th>Year</th><th>Where from</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="offers"><div class="wrap">
+ <h2>Support that fits</h2>
+ <p>Findings grouped by the AI4Data support component they point to.</p>
+ <div class="grid2" id="offerlist"></div>
+</div></section>
+
+<section class="band" id="checks"><div class="wrap">
+ <h2>All checks</h2>
+ <div class="filters" role="group" aria-label="Filter checks" id="cfilt"></div>
+ <div class="scroll"><table class="stack" id="checktab"><thead><tr><th>Check</th><th>Dimension</th><th>Status</th><th>Result</th><th>Confidence</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="questions"><div class="wrap">
+ <h2>Questions for the mission</h2>
+ <p>What the desk review could not settle.</p>
+ <div class="grid2" id="qlist"></div>
+</div></section>
+
+<section class="band" id="limits"><div class="wrap">
+ <h2>What we could not verify</h2>
+ <div class="grid2"><div><ul class="plain" id="unv"></ul></div><div class="lim"><h3>Limits of this run</h3><ul class="plain" id="netlim"></ul></div></div>
+</div></section>
+
+<section class="band alt" id="method"><div class="wrap">
+ <h2>How this audit was made</h2>
+ <div class="grid2">
+  <div><p>Every finding rests on a page, file, API response or published score that anyone can check. Each piece of evidence records its address, the date it was read and how it was read. Exact quotes are kept in their original words.</p>
+  <p>Confidence is high for machine checks with a stored response or a direct quote from the office's current page; medium for a reading confirmed by a second pass or a score under two years old; low for an inference, a stored copy or an older score. Low-confidence evidence never drives a recommendation alone.</p>
+  <p id="modenote"></p></div>
+  <div class="card"><table id="cov"><tbody></tbody></table></div>
+ </div>
+ <footer id="foot" style="margin-top:22px"></footer>
+</div></section>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+ <div class="shade" id="shade"></div>
+ <div class="panel" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <button class="close" id="dclose" aria-label="Close">✕</button>
+  <div id="dbody"></div>
+ </div>
+</div>
+
+<script type="application/json" id="data">{{AUDIT_DATA}}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const P=D.profile, DIMS=D.dimensions, OFF=D.offers;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const dimName=Object.fromEntries(DIMS.map(d=>[d.id,d.name]));
+const offName=Object.fromEntries(OFF.map(o=>[o.component,o.name]));
+const EV=Object.fromEntries(P.evidence.map(e=>[e.id,e]));
+const CK=Object.fromEntries(P.checks.map(c=>[c.id,c]));
+const words={pass:'Pass',partial:'Partial',fail:'Fail',could_not_check:'Could not check',not_applicable:'Not applicable',ok:'Works',empty:'Empty',error:'Error',unreachable:'Not reachable',js_only:'Needs JavaScript',not_checked:'Not checked',robots_blocked:'Blocked by robots.txt'};
+const prov={primary:'From the source',cited_by_nso:'Cited by the office',secondary:'Reported by a third party',not_retrieved:'Not retrieved'};
+const via={live:'Read live',cached_copy:'Stored copy',api:'API',bulk_file:'Bulk file',headless_browser:'Headless browser',manual:'Read by hand',nso_document:'Office document',web_search:'Web search'};
+const roles={main_site:'Main website',microdata_catalog:'Microdata catalog',indicator_platform:'Indicator platform',sdmx_service:'SDMX service',sdg_portal:'SDG portal',gis:'Geospatial',dashboard:'Dashboard',release_calendar:'Release calendar',publications:'Publications',nsdp:'National Summary Data Page',open_data_portal:'Open data portal',api_docs:'API documentation',mcp_server:'AI access (MCP)',other:'Other'};
+const st=s=>`<span class="status st-${esc(s)}">${esc(words[s]||s)}</span>`;
+const sevTag=f=>f.kind==='strength'||f.severity==='none'?'<span class="tag strength">Strength</span>':`<span class="tag sev-${esc(f.severity)}">${esc(f.severity)} severity</span>`;
+
+const approved=P.audit.review_status==='approved';
+if(approved)$('banner').textContent=`Reviewed by ${P.audit.operator||'staff'}${P.audit.approved_at?' on '+P.audit.approved_at:''}. Internal to the AI4Data team.`;
+document.title=`${P.nso.short_name||P.nso.name} pre-mission audit`;
+$('meta').textContent=`${P.nso.name} · ${P.nso.country||P.nso.iso3} · Audit ${P.audit.id} · ${(P.audit.started_at||'').slice(0,10)}${P.audit.mode==='findings_only'?' · Findings only, no maturity levels':''}`;
+$('headline').textContent=P.audit.headline||`Pre-mission audit of ${P.nso.name}`;
+$('lede').textContent=P.audit.lede||'';
+
+const findings=P.findings.filter(f=>approved?f.review?.status!=='rejected':true);
+const nFail=P.checks.filter(c=>c.status==='fail').length;
+const offersUsed=new Set(findings.filter(f=>f.offer.component>0).map(f=>f.offer.component));
+$('figs').innerHTML=[[P.estate.length,'public portals found'],[`${nFail}/${P.checks.length}`,'checks failed'],[findings.length,'findings with evidence'],[offersUsed.size,'support offers matched']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+const summ=Object.fromEntries(P.dimension_summaries.map(s=>[s.dimension,s]));
+$('tiles').innerHTML=DIMS.map(d=>{
+ const cs=P.checks.filter(c=>c.dimension===d.id), n=cs.length||1;
+ const seg=['pass','partial','fail','could_not_check'].map(k=>{const w=cs.filter(c=>c.status===k).length/n*100;return w?`<i class="${k}" style="width:${w}%"></i>`:''}).join('');
+ return `<button class="tile" data-dim="${esc(d.id)}"><div class="n">${esc(d.id)} ${esc(d.name)}</div><div class="h">${esc(summ[d.id]?.headline||'')}</div><div class="seg" aria-label="${cs.length} checks">${seg}</div></button>`}).join('');
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{$('fdim').value=t.dataset.dim;renderF();$('findings').scrollIntoView()}));
+
+const card=f=>`<button class="card" data-f="${esc(f.id)}"><div class="tags"><span class="tag">${esc(f.dimension)} ${esc(dimName[f.dimension])}</span>${sevTag(f)}<span class="tag">${esc(f.confidence)} confidence</span>${approved?'':`<span class="tag">Review: ${esc(f.review?.status||'pending')}</span>`}</div><h3>${esc(f.title)}</h3><div>${esc(f.observation)}</div><div class="offer"><b>We recommend:</b> ${esc(f.recommendation.action)}<br><b>Support:</b> ${esc(offName[f.offer.component]||'')}${f.offer.text?' · '+esc(f.offer.text):''}</div></button>`;
+const top=findings.filter(f=>f.severity==='high').concat(findings.filter(f=>f.kind==='strength').slice(0,3));
+$('topcards').innerHTML=top.map(card).join('');
+
+$('fdim').innerHTML='<option value="">All dimensions</option>'+DIMS.map(d=>`<option value="${esc(d.id)}">${esc(d.id)} ${esc(d.name)}</option>`).join('');
+function renderF(){
+ const dv=$('fdim').value,sv=$('fsev').value,q=$('fq').value.toLowerCase().trim();
+ const list=findings.filter(f=>(!dv||f.dimension===dv)&&(!sv||f.severity===sv)&&(!q||(f.title+' '+f.observation+' '+f.recommendation.action).toLowerCase().includes(q)));
+ $('fcount').textContent=`${list.length} of ${findings.length} findings`;
+ const ds=DIMS.filter(d=>list.some(f=>f.dimension===d.id)||(dv&&d.id===dv));
+ $('flist').innerHTML=ds.map(d=>{const s=summ[d.id];const fs=list.filter(f=>f.dimension===d.id);
+  return `<div class="dimhead"><h3>${esc(d.id)} ${esc(d.name)}</h3><p>${esc(s?.headline||'')}${s?` · ${s.desk_visible==='signals_only'?'Desk signals only':s.desk_visible==='partial'?'Partly visible from the desk':'Visible from the desk'}`:''}</p></div><div class="grid2">${fs.map(card).join('')||'<p class="count">No findings for this dimension.</p>'}</div>`}).join('');
+ bindCards($('flist'));
+}
+['fdim','fsev'].forEach(id=>$(id).addEventListener('change',renderF));$('fq').addEventListener('input',renderF);
+
+const evHtml=id=>{const e=EV[id];if(!e)return '';
+ const m=e.measurement?`<pre>${esc(JSON.stringify(e.measurement,null,1))}</pre>`:'';
+ return `<div class="ev"><div><b>${esc(e.title||e.id)}</b> <span class="k">${esc(e.id)}</span></div>${e.url?`<div><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url)}</a></div>`:''}<div class="k">${esc(via[e.retrieved_via]||e.retrieved_via)} · ${esc(e.retrieved_at)}${e.cached_copy_date?' · stored copy dated '+esc(e.cached_copy_date):''}${e.http_status?' · HTTP '+esc(e.http_status):''}</div>${e.quote?`<q>${esc(e.quote)}</q>`:''}${e.gloss_en?`<div class="k">English: ${esc(e.gloss_en)}</div>`:''}${m}${e.note?`<div class="k" style="margin-top:6px">${esc(e.note)}</div>`:''}${e.snapshot_path?`<div class="k">Snapshot ${esc(e.snapshot_path)} · sha256 ${esc((e.sha256||'').slice(0,12))}</div>`:''}</div>`};
+function openF(id){const f=findings.find(x=>x.id===id);if(!f)return;
+ $('dbody').innerHTML=`<div class="tags" style="margin-top:6px">${sevTag(f)}<span class="tag">${esc(f.confidence)} confidence</span><span class="tag">${esc(f.verification)}</span></div><h2 id="dtitle" style="font-size:26px;margin-top:10px">${esc(f.title)}</h2><p class="k" style="color:var(--soft)">${esc(f.dimension)} ${esc(dimName[f.dimension])} · ${esc(f.id)}</p>
+ <h3>What we saw</h3><p>${esc(f.observation)}</p>
+ <h3>What we recommend</h3><p>${esc(f.recommendation.action)}</p>${f.recommendation.unlocks?`<p><b>What it unlocks:</b> ${esc(f.recommendation.unlocks)}</p>`:''}<p class="k" style="color:var(--soft)">Effort: ${esc(String(f.recommendation.effort).replace('_',' '))}</p>
+ <h3>Support that fits</h3><p><b>${esc(offName[f.offer.component]||'')}</b>${f.offer.text?' · '+esc(f.offer.text):''}</p>
+ ${f.self_report_contrast?`<h3>How this tests a self-reported answer</h3><p>${esc(f.self_report_contrast)}</p>`:''}
+ <h3>Evidence (${f.evidence_ids.length})</h3>${f.evidence_ids.map(evHtml).join('')}
+ ${(f.check_ids||[]).length?`<h3>Checks</h3><ul class="plain">${f.check_ids.map(c=>CK[c]?`<li>${esc(c)} ${esc(CK[c].name)} ${st(CK[c].status)} <span style="color:var(--soft)">${esc(CK[c].result||'')}</span></li>`:'').join('')}</ul>`:''}`;
+ openD();}
+function openCk(id){const c=CK[id];if(!c)return;
+ $('dbody').innerHTML=`<div class="tags" style="margin-top:6px">${st(c.status)}<span class="tag">${esc(c.confidence)} confidence</span><span class="tag">Method: ${esc((c.method||[]).map(m=>({M:'machine',L:'language model',H:'staff'})[m]).join(', ')||'none')}</span></div><h2 id="dtitle" style="font-size:26px;margin-top:10px">${esc(c.id)} ${esc(c.name)}</h2><p style="color:var(--soft)">${esc(c.dimension)} ${esc(dimName[c.dimension])}</p><p>${esc(c.result||'')}</p>${c.measurements?`<pre>${esc(JSON.stringify(c.measurements,null,1))}</pre>`:''}<h3>Evidence</h3>${(c.evidence_ids||[]).map(evHtml).join('')}`;
+ openD();}
+let last=null;
+function openD(){last=document.activeElement;$('drawer').classList.add('open');$('drawer').setAttribute('aria-hidden','false');$('dclose').focus()}
+function closeD(){$('drawer').classList.remove('open');$('drawer').setAttribute('aria-hidden','true');last?.focus()}
+$('dclose').addEventListener('click',closeD);$('shade').addEventListener('click',closeD);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+function bindCards(root){root.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>openF(b.dataset.f)))}
+bindCards($('topcards'));renderF();
+
+$('estlist').innerHTML=P.estate.map(p=>`<div class="card"><div><b>${esc(p.label||roles[p.role])}</b><div class="u">${esc(roles[p.role]||p.role)}${p.platform?.name?' · '+esc(p.platform.name)+(p.platform.version?' '+esc(p.platform.version):'')+(p.platform.confidence&&p.platform.confidence!=='high'?' (inferred)':''):''}${p.third_party?' · partner-hosted':''}${p.https===false?' · no HTTPS':''}</div></div><div>${st(p.status)}</div><div style="grid-column:1/-1;font-size:14px">${esc(p.summary||'')}</div><div class="u" style="grid-column:1/-1"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)}</a></div></div>`).join('');
+
+const withPeers=P.external_scores.find(s=>s.peers&&s.peers.length&&typeof s.value==='number');
+if(withPeers){const rows=[{name:P.nso.country||P.nso.iso3,value:withPeers.value,me:1}].concat(withPeers.peers).sort((a,b)=>b.value-a.value);
+ const mx=Math.max(...rows.map(r=>r.value),100);
+ $('peerh').textContent=`${withPeers.indicator}, ${withPeers.year}`;
+ $('peers').innerHTML=rows.map(r=>`<div class="row${r.me?' me':''}"><span>${esc(r.name)}</span><div class="bar"><i style="width:${r.value/mx*100}%"></i></div><span>${esc(r.value)}</span></div>`).join('');
+ $('peernote').textContent=`${prov[withPeers.provenance]||''}${withPeers.stale?' · older than the latest edition':''}. ${withPeers.note||''}`;
+}else{$('peerh').textContent='No peer comparison in this run';}
+$('scoretab').querySelector('tbody').innerHTML=P.external_scores.map(s=>`<tr><td><b>${esc(s.indicator)}</b>${s.rank?`<br><span style="color:var(--soft)">${esc(s.rank)}</span>`:''}</td><td>${esc(s.value??'Not retrieved')}</td><td>${esc(s.year??'')}${s.edition?'<br>'+esc(s.edition):''}${s.stale?'<br><span class="status st-partial">Older edition</span>':''}</td><td>${esc(prov[s.provenance]||s.provenance)}${s.note?`<br><span style="color:var(--soft)">${esc(s.note)}</span>`:''}</td></tr>`).join('');
+
+$('offerlist').innerHTML=OFF.filter(o=>findings.some(f=>f.offer.component===o.component)).sort((a,b)=>(b.component>0)-(a.component>0)||b.component-a.component).map(o=>{const fs=findings.filter(f=>f.offer.component===o.component);
+ return `<div class="card"><div class="tags"><span class="tag">${o.component?'Component '+esc(o.component):'No package'}</span><span class="tag">${fs.length} finding${fs.length>1?'s':''}</span></div><h3>${esc(o.name)}</h3><p style="color:var(--soft);font-size:14px">${esc(o.offer)}</p><ul class="plain">${fs.map(f=>`<li><a href="#" data-f="${esc(f.id)}">${esc(f.title)}</a></li>`).join('')}</ul></div>`}).join('');
+$('offerlist').querySelectorAll('a[data-f]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openF(a.dataset.f)}));
+
+const cst=['all','fail','partial','pass','could_not_check'];let cf='all';
+$('cfilt').innerHTML=cst.map(s=>`<button data-s="${s}" aria-pressed="${s==='all'}">${s==='all'?'All':esc(words[s])} (${s==='all'?P.checks.length:P.checks.filter(c=>c.status===s).length})</button>`).join('');
+function renderC(){$('checktab').querySelector('tbody').innerHTML=P.checks.filter(c=>cf==='all'||c.status===cf).map(c=>`<tr><td><a href="#" data-c="${esc(c.id)}"><b>${esc(c.id)}</b> ${esc(c.name||'')}</a>${c.needs_review?'<br><span style="color:var(--soft)">Needs staff review</span>':''}</td><td>${esc(c.dimension)} ${esc(dimName[c.dimension])}</td><td>${st(c.status)}</td><td>${esc(c.result||'')}</td><td>${esc(c.confidence)}</td></tr>`).join('');
+ $('checktab').querySelectorAll('a[data-c]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openCk(a.dataset.c)}));}
+$('cfilt').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{cf=b.dataset.s;$('cfilt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderC()}));renderC();
+
+const qs=(P.mission_questions||[]).slice().sort((a,b)=>a.dimension.localeCompare(b.dimension));
+$('qlist').innerHTML=qs.map(q=>`<div class="card"><div class="tags"><span class="tag">${esc(q.dimension)} ${esc(dimName[q.dimension])}</span></div><h3>${esc(q.question)}</h3>${q.why?`<p style="color:var(--soft);font-size:14px;margin:0">${esc(q.why)}</p>`:''}</div>`).join('')||'<p>No open questions.</p>';
+
+$('unv').innerHTML=P.unverified.map(u=>`<li><b>${esc(u.item)}.</b> ${esc(u.reason)}${u.next_step?` <span style="color:var(--soft)">Next: ${esc(u.next_step)}</span>`:''}</li>`).join('');
+$('netlim').innerHTML=(P.audit.network_limits||[]).map(n=>`<li>${esc(n)}</li>`).join('')+(P.audit.notes?`<li>${esc(P.audit.notes)}</li>`:'');
+
+$('modenote').textContent=P.audit.mode==='findings_only'?'This report shows findings only. It gives no maturity levels or overall rating, because a desk review sees public outputs and most of Pillar I needs the mission.':'Provisional levels are shown for Pillar II only and need staff review.';
+const cov=P.coverage||{};
+$('cov').querySelector('tbody').innerHTML=[['Portals found',cov.portals_found],['Pages and files read',cov.pages_fetched],['Checks run',cov.checks_run],['Checks that could not run',cov.checks_could_not_check],['External sources pulled',cov.external_sources_pulled],['Evidence records',P.evidence.length],['Review status',P.audit.review_status]].filter(r=>r[1]!=null).map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('');
+$('foot').textContent=`Built from evidence profile ${P.audit.id}, agent ${P.audit.agent_version}, report builder ${D.builder}. Profile sha256 ${D.sha.slice(0,16)}.`;
+}
+</script>
+</body>
+</html>

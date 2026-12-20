@@ -1,0 +1,5 @@
+{"rows":100,"os":"0","page":"1","total":"4","projects":{
+"P1":{"id":"P1","project_name":"Statistics for Results Operation","status":"Active","closingdate":"6/30/2030 12:00:00 AM","totalcommamt":"30,000,000"},
+"P2":{"id":"P2","project_name":"Digital Acceleration","status":"Active","closingdate":"12/31/2026 12:00:00 AM","totalcommamt":"200,000,000","project_abstract":{"cdata!":"(ii) government data management, sharing, and analytics"}},
+"P3":{"id":"P3","project_name":"Feeder Roads","status":"Active","closingdate":"12/31/2028 12:00:00 AM","totalcommamt":"113,000,000"},
+"P4":{"id":"P4","project_name":"National Census Support","status":"Pipeline","totalcommamt":"0"}}}

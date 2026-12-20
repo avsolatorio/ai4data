@@ -1,0 +1,387 @@
+{
+ "spec_version": "1.3",
+ "set_on": "2026-12-20",
+ "note": "Reference tables for checks T1 to T5 and I2. The classification version table is the kit's reading of what the UN Statistical Commission and the ICLS have adopted, set on the date above; review it every year and before relying on a 'superseded' mark. Offers name the support a finding can point to; 'component' is the AI4Data component in spec/offers.json (0 = raise at the mission).",
+ "spi_items": {
+  "SPI.D5.2.1.SNAU": {
+   "label": "System of national accounts in use",
+   "offer": "National accounts methodology support to move to the latest SNA with the IMF and the regional technical centre",
+   "component": 0
+  },
+  "SPI.D5.2.2.NABY": {
+   "label": "National accounts base year",
+   "offer": "Support to rebase GDP, timed with the next economic census or business survey",
+   "component": 0
+  },
+  "SPI.D5.2.3.CNIN": {
+   "label": "Classification of national industry (ISIC)",
+   "offer": "Help to align the national industry classification with ISIC and publish the correspondence",
+   "component": 5
+  },
+  "SPI.D5.2.4.CPIBY": {
+   "label": "CPI base year",
+   "offer": "Support to rebase the CPI with new household budget survey weights and COICOP 2018",
+   "component": 0
+  },
+  "SPI.D5.2.5.HOUS": {
+   "label": "Classification of household consumption (COICOP)",
+   "offer": "COICOP 2018 migration support for the CPI and household surveys",
+   "component": 5
+  },
+  "SPI.D5.2.6.EMPL": {
+   "label": "Classification of status of employment (ICSE)",
+   "offer": "Labour force survey support for ICSE-18 and the 19th ICLS framework",
+   "component": 5
+  },
+  "SPI.D5.2.7.CGOV": {
+   "label": "Central government accounting status",
+   "offer": "Raise with the ministry of finance; public financial management support",
+   "component": 0
+  },
+  "SPI.D5.2.8.FINA": {
+   "label": "Compilation of government finance statistics",
+   "offer": "Government finance statistics (GFSM 2014) technical assistance with the IMF",
+   "component": 0
+  },
+  "SPI.D5.2.9.MONY": {
+   "label": "Compilation of monetary and financial statistics",
+   "offer": "Raise with the central bank; IMF monetary statistics assistance",
+   "component": 0
+  },
+  "SPI.D5.2.10.GSBP": {
+   "label": "Business process (GSBPM)",
+   "offer": "Help to document production on the GSBPM, which also maps where AI tools fit",
+   "component": 1
+  }
+ },
+ "spi_other": {
+  "SPI.D2.1.GDDS": {
+   "label": "IMF data standard (1 SDDS or SDDS Plus, 0.5 e-GDDS, 0 none)"
+  },
+  "SPI.D5.5.DIFI": {
+   "label": "SPI dimension 5.5, finance (definition in the SPI technical documentation)"
+  },
+  "SPI.D5.1.DILG": {
+   "label": "SPI dimension 5.1, legislation and governance"
+  }
+ },
+ "global_dsds": [
+  {
+   "id": "SDG",
+   "maintainer": "IAEG-SDGs",
+   "what": "SDG global data structure definition (SDG DSD 1.x)",
+   "dimensions": [
+    "FREQ",
+    "REPORTING_TYPE",
+    "SERIES",
+    "REF_AREA",
+    "SEX",
+    "AGE",
+    "URBANISATION",
+    "INCOME_WEALTH_QUANTILE",
+    "EDUCATION_LEV",
+    "OCCUPATION",
+    "CUST_BREAKDOWN",
+    "COMPOSITE_BREAKDOWN",
+    "DISABILITY_STATUS",
+    "ACTIVITY",
+    "PRODUCT"
+   ],
+   "match": "all listed dimensions present"
+  }
+ ],
+ "global_agencies": [
+  "SDMX",
+  "IAEG-SDGs",
+  "IMF",
+  "ESTAT",
+  "ECB",
+  "OECD",
+  "BIS",
+  "UNSD",
+  "ILO",
+  "ILOSTAT",
+  "WB",
+  "UNICEF",
+  "FAO",
+  "WHO",
+  "UIS",
+  "UNESCO",
+  "SDMX-GLOBAL"
+ ],
+ "classifications": [
+  {
+   "id": "ISIC",
+   "domains": [
+    "labour",
+    "national_accounts",
+    "business"
+   ],
+   "versions": [
+    {
+     "label": "ISIC Rev.5",
+     "pattern": "ISIC[^\\n]{0,12}?Rev(ision)?\\.?\\s*5(?!\\d)|\\bISIC5",
+     "status": "current"
+    },
+    {
+     "label": "ISIC Rev.4",
+     "pattern": "ISIC[^\\n]{0,12}?Rev(ision)?\\.?\\s*4(?!\\d)|\\bISIC4",
+     "status": "previous"
+    },
+    {
+     "label": "ISIC Rev.3 or 3.1",
+     "pattern": "ISIC[^\\n]{0,12}?Rev(ision)?\\.?\\s*3(\\.1)?(?!\\d)|\\bISIC3",
+     "status": "superseded"
+    }
+   ],
+   "unversioned": "\\bISIC\\b"
+  },
+  {
+   "id": "ISCO",
+   "domains": [
+    "labour"
+   ],
+   "versions": [
+    {
+     "label": "ISCO-08",
+     "pattern": "ISCO[\\s-]?(20)?08(?!\\d)",
+     "status": "current"
+    },
+    {
+     "label": "ISCO-88",
+     "pattern": "ISCO[\\s-]?(19)?88(?!\\d)",
+     "status": "superseded"
+    }
+   ],
+   "unversioned": "\\bISCO\\b"
+  },
+  {
+   "id": "ICSE",
+   "domains": [
+    "labour"
+   ],
+   "versions": [
+    {
+     "label": "ICSE-18",
+     "pattern": "ICSE[\\s-]?(20)?18(?!\\d)",
+     "status": "current"
+    },
+    {
+     "label": "ICSE-93",
+     "pattern": "ICSE[\\s-]?(19)?93(?!\\d)",
+     "status": "superseded"
+    }
+   ],
+   "unversioned": "\\bICSE\\b"
+  },
+  {
+   "id": "ICLS",
+   "domains": [
+    "labour"
+   ],
+   "versions": [
+    {
+     "label": "19th ICLS work framework (2013)",
+     "pattern": "19(th)?\\s+ICLS|19th International Conference of Labour Statisticians",
+     "status": "current"
+    },
+    {
+     "label": "13th ICLS labour force framework (1982)",
+     "pattern": "13(th)?\\s+ICLS|13th International Conference of Labour Statisticians",
+     "status": "superseded"
+    }
+   ],
+   "unversioned": "\\bICLS\\b"
+  },
+  {
+   "id": "COICOP",
+   "domains": [
+    "prices"
+   ],
+   "versions": [
+    {
+     "label": "COICOP 2018",
+     "pattern": "COICOP[\\s-]?2018",
+     "status": "current"
+    },
+    {
+     "label": "COICOP 1999",
+     "pattern": "COICOP[\\s-]?1999",
+     "status": "previous"
+    }
+   ],
+   "unversioned": "\\bCOICOP\\b"
+  },
+  {
+   "id": "SNA",
+   "domains": [
+    "national_accounts"
+   ],
+   "versions": [
+    {
+     "label": "2025 SNA",
+     "pattern": "2025\\s+SNA|SNA\\s*2025",
+     "status": "current"
+    },
+    {
+     "label": "2008 SNA",
+     "pattern": "2008\\s+SNA|SNA\\s*2008",
+     "status": "previous"
+    },
+    {
+     "label": "1993 SNA",
+     "pattern": "1993\\s+SNA|SNA\\s*1993",
+     "status": "superseded"
+    }
+   ],
+   "unversioned": "System of National Accounts|\\bSNA\\b"
+  },
+  {
+   "id": "ISCED",
+   "domains": [
+    "labour",
+    "education"
+   ],
+   "versions": [
+    {
+     "label": "ISCED 2011",
+     "pattern": "ISCED[\\s-]?2011|ISCED11",
+     "status": "current"
+    },
+    {
+     "label": "ISCED 1997",
+     "pattern": "ISCED[\\s-]?1997|ISCED97",
+     "status": "superseded"
+    }
+   ],
+   "unversioned": "\\bISCED\\b"
+  },
+  {
+   "id": "CPC",
+   "domains": [
+    "prices",
+    "national_accounts",
+    "business"
+   ],
+   "versions": [
+    {
+     "label": "CPC Ver.2.1",
+     "pattern": "CPC[^\\n]{0,10}?2\\.1",
+     "status": "previous"
+    },
+    {
+     "label": "CPC Ver.1.x",
+     "pattern": "CPC[^\\n]{0,10}?1\\.[01]",
+     "status": "superseded"
+    }
+   ],
+   "unversioned": "\\bCPC\\b"
+  },
+  {
+   "id": "BPM",
+   "domains": [
+    "national_accounts"
+   ],
+   "versions": [
+    {
+     "label": "BPM7",
+     "pattern": "BPM\\s?7",
+     "status": "current"
+    },
+    {
+     "label": "BPM6",
+     "pattern": "BPM\\s?6",
+     "status": "previous"
+    },
+    {
+     "label": "BPM5",
+     "pattern": "BPM\\s?5",
+     "status": "superseded"
+    }
+   ],
+   "unversioned": "Balance of Payments Manual"
+  }
+ ],
+ "classification_status_note": "current: the latest version adopted; previous: superseded by a newer version but still in wide use during transition, not marked as a problem; superseded: replaced for long enough that moving off it is a standards-adoption gap. CPC Ver.3 is not in the table; staff should add it once the kit owner confirms its adoption.",
+ "domain_expect": {
+  "prices": [
+   "COICOP"
+  ],
+  "labour": [
+   "ISCO",
+   "ISIC",
+   "ICSE"
+  ],
+  "national_accounts": [
+   "SNA",
+   "ISIC"
+  ],
+  "business": [
+   "ISIC"
+  ],
+  "education": [
+   "ISCED"
+  ]
+ },
+ "wb_patterns": {
+  "statistics": [
+   "statistic",
+   "census",
+   "household survey",
+   "national statistical",
+   "statistical capacity",
+   "NSDS",
+   "data for decision",
+   "statistics for results"
+  ],
+  "data_component": [
+   "data management",
+   "data sharing",
+   "data and analytics",
+   "data systems",
+   "\\bregistry\\b",
+   "monitoring and evaluation system",
+   "M&E system",
+   "digital public infrastructure"
+  ]
+ },
+ "crs": {
+  "agency": "OECD.DCD.FSD",
+  "dataflow": "DSD_CRS@DF_CRS",
+  "purpose_code": "16062",
+  "purpose_name": "Statistical capacity building",
+  "service": "https://sdmx.oecd.org/dcd-public/rest",
+  "structure_service": "https://sdmx.oecd.org/public/rest",
+  "note": "The dataflow version found on 20 Dec 2026 was 1.8. Data queries tried from the cloud browser that day returned 'Could not find Dataflow and/or DSD'; the tool therefore reads the DSD first and builds the key from it, and accepts a CSV downloaded by hand."
+ },
+ "wb_screen": {
+  "about": "Stage 2 of the World Bank project screen (I2). Each project's name, objective (pdo) and abstract is scored against these fixed seed descriptions. Projects at or above the threshold, or matching a wb_patterns phrase, go to stage 3, where the appraisal or program document is read and a verdict with a quoted passage is saved for staff review. Change seeds or thresholds only with a new set_on date, because scores change with them.",
+  "seeds": {
+   "statistics": {
+    "S1": "strengthen the national statistical system and the national statistics office to produce and disseminate official statistics",
+    "S2": "population and housing census, agricultural census, household surveys, labour force survey, living standards survey, data collection and survey programs",
+    "S3": "national strategy for the development of statistics, statistical capacity building, statistical methods and standards",
+    "S4": "civil registration and vital statistics, administrative data and registers used for official statistics",
+    "S5": "economic statistics, national accounts, price statistics, GDP and poverty measurement"
+   },
+   "data_component": {
+    "D1": "government data management, data sharing, data analytics, data governance, interoperability and open data platforms",
+    "D2": "management information system, monitoring and evaluation system, results data, beneficiary registry and data dashboards",
+    "D3": "digital public infrastructure, digital identification, data protection and data exchange between agencies"
+   }
+  },
+  "thresholds": {
+   "tfidf-stdlib": 0.12,
+   "vectors": {}
+  },
+  "threshold_note": "0.12 is provisional: set on Rwanda's 49 projects (2026-12-20) so that every project a reader labelled positive was a candidate. Recalibrate with tools/opscheck.py wbcalibrate on a staff-labelled set from several countries before relying on it.",
+  "documents_api": "https://search.worldbank.org/api/v2/wds?format=json&projectid_exact={pid}&fl=display_title,docty,docdt,txturl,pdfurl&rows=20",
+  "document_types_preferred": [
+   "Project Appraisal Document",
+   "Program Appraisal Document",
+   "Program Document",
+   "Project Information Document",
+   "Project Paper"
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "spec_version": "1.0",
+ "note": "Dimension ids and names follow the WBG AI-Readiness Assessment Framework for NSOs (unpublished draft). desk_visible says how much a desk review can see. Keep internal until the framework is published.",
+ "dimensions": [
+  {
+   "id": "1.1",
+   "pillar": "I",
+   "name": "Strategy and governance",
+   "desk_visible": "signals_only"
+  },
+  {
+   "id": "1.2",
+   "pillar": "I",
+   "name": "Legal environment",
+   "desk_visible": "signals_only"
+  },
+  {
+   "id": "1.3",
+   "pillar": "I",
+   "name": "Skills and capacity",
+   "desk_visible": "signals_only"
+  },
+  {
+   "id": "1.4",
+   "pillar": "I",
+   "name": "Technical environment",
+   "desk_visible": "partial"
+  },
+  {
+   "id": "1.5",
+   "pillar": "I",
+   "name": "Funding and resources",
+   "desk_visible": "signals_only"
+  },
+  {
+   "id": "1.6",
+   "pillar": "I",
+   "name": "Partnerships",
+   "desk_visible": "signals_only"
+  },
+  {
+   "id": "2.1",
+   "pillar": "II",
+   "name": "Metadata standards and classifications",
+   "desk_visible": "full"
+  },
+  {
+   "id": "2.2",
+   "pillar": "II",
+   "name": "Quality control procedures",
+   "desk_visible": "partial"
+  },
+  {
+   "id": "2.3",
+   "pillar": "II",
+   "name": "Searchable data catalog",
+   "desk_visible": "full"
+  },
+  {
+   "id": "2.4",
+   "pillar": "II",
+   "name": "API access",
+   "desk_visible": "full"
+  },
+  {
+   "id": "2.5",
+   "pillar": "II",
+   "name": "Agentic AI access and GenAI for dissemination",
+   "desk_visible": "full"
+  },
+  {
+   "id": "2.6",
+   "pillar": "II",
+   "name": "Data licensing",
+   "desk_visible": "full"
+  }
+ ]
+}

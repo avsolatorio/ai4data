@@ -1,0 +1,344 @@
+{
+ "spec_version": "1.2",
+ "note": "AI4Data program materials to cite in findings and recommendations. Every address was opened on 17 Dec 2026. Cite only these, and recheck an address before it goes in a report that leaves the team.",
+ "checked_on": "2026-12-17",
+ "resources": [
+  {
+   "id": "ai4data-framework",
+   "title": "WBG AI-Readiness Assessment Framework for NSOs",
+   "url": "https://worldbank.github.io/ai4data/assessment-framework/",
+   "kind": "framework",
+   "what": "The 2 pillars and 12 dimensions the kit's checks are grouped by; links SPEED and the CCSA paper."
+  },
+  {
+   "id": "ai4data-in-practice",
+   "title": "Operationalizing the assessment",
+   "url": "https://worldbank.github.io/ai4data/ai-readiness-in-practice",
+   "kind": "guide",
+   "what": "Maps each dimension to AI4Data tools, cookbook recipes and the evidence they produce."
+  },
+  {
+   "id": "ai-ready-data",
+   "title": "AI-ready data framework",
+   "url": "https://worldbank.github.io/ai4data/docs/ai-ready-framework",
+   "kind": "framework",
+   "what": "FAIR plus Trustworthy and Inclusive; attributes for GenAI context and training use."
+  },
+  {
+   "id": "modern-nso",
+   "title": "A modern statistical office",
+   "url": "https://worldbank.github.io/ai4data/modern-nso",
+   "kind": "guide",
+   "what": "A fictional office at three AI maturity levels: units, staff, tools, compute."
+  },
+  {
+   "id": "cookbook-self-assessment",
+   "title": "AI-ready dissemination: self-assessment",
+   "url": "https://worldbank.github.io/ai4data/cookbook/ai-ready-dissemination/start-here",
+   "kind": "self_assessment",
+   "what": "Five-minute self-assessment, one question per cookbook chapter."
+  },
+  {
+   "id": "cb-find",
+   "title": "Cookbook ch. 1 Find",
+   "url": "https://worldbank.github.io/ai4data/cookbook/ai-ready-dissemination/find",
+   "kind": "cookbook",
+   "what": "Complete catalog records, schema.org or DCAT markup, search that matches meaning."
+  },
+  {
+   "id": "cb-retrieve",
+   "title": "Cookbook ch. 2 Retrieve",
+   "url": "https://worldbank.github.io/ai4data/cookbook/ai-ready-dissemination/retrieve",
+   "kind": "cookbook",
+   "what": "Open files at stable URLs, a documented OpenAPI or SDMX API, an optional MCP server."
+  },
+  {
+   "id": "cb-understand",
+   "title": "Cookbook ch. 3 Understand",
+   "url": "https://worldbank.github.io/ai4data/cookbook/ai-ready-dissemination/understand",
+   "kind": "cookbook",
+   "what": "Units, definitions, methods, code lists, series breaks and revisions."
+  },
+  {
+   "id": "cb-ask",
+   "title": "Cookbook ch. 4 Ask",
+   "url": "https://worldbank.github.io/ai4data/cookbook/ai-ready-dissemination/ask",
+   "kind": "cookbook",
+   "what": "Natural-language access, grounded assistants, questions in the languages users use."
+  },
+  {
+   "id": "cb-trust",
+   "title": "Cookbook ch. 5 Trust",
+   "url": "https://worldbank.github.io/ai4data/cookbook/ai-ready-dissemination/trust",
+   "kind": "cookbook",
+   "what": "Citation blocks, provenance in API responses, status codes, notices for replaced series."
+  },
+  {
+   "id": "cb-evaluate",
+   "title": "Cookbook ch. 6 Evaluate",
+   "url": "https://worldbank.github.io/ai4data/cookbook/ai-ready-dissemination/evaluate",
+   "kind": "cookbook",
+   "what": "Versioned test questions, retrieval scoring, checks on numbers, citations and refusals."
+  },
+  {
+   "id": "cb-monitor-use",
+   "title": "Cookbook ch. 7 Monitor use",
+   "url": "https://worldbank.github.io/ai4data/cookbook/ai-ready-dissemination/monitor-use",
+   "kind": "cookbook",
+   "what": "Counting views and downloads, publication mentions, how AI assistants cite the data."
+  },
+  {
+   "id": "cb-govern",
+   "title": "Cookbook ch. 8 Govern",
+   "url": "https://worldbank.github.io/ai4data/cookbook/ai-ready-dissemination/govern",
+   "kind": "cookbook",
+   "what": "One-page AI-use policy, register of AI components, publishing what AI is used for."
+  },
+  {
+   "id": "cb-sustain",
+   "title": "Cookbook ch. 9 Sustain",
+   "url": "https://worldbank.github.io/ai4data/cookbook/ai-ready-dissemination/sustain",
+   "kind": "cookbook",
+   "what": "Switch-off test, cost per query, version-controlled code, open-source and shared test sets."
+  },
+  {
+   "id": "cb-standards",
+   "title": "Cookbook: standards",
+   "url": "https://worldbank.github.io/ai4data/cookbook/ai-ready-dissemination/standards",
+   "kind": "cookbook",
+   "what": "The published data standards the cookbook builds on and where each is used."
+  },
+  {
+   "id": "mcp",
+   "title": "Model Context Protocol (MCP)",
+   "url": "https://worldbank.github.io/ai4data/docs/mcp/",
+   "kind": "workstream",
+   "what": "How AI applications connect to statistical data through MCP."
+  },
+  {
+   "id": "pcn",
+   "title": "Proof-Carrying Numbers",
+   "url": "https://worldbank.github.io/ai4data/docs/pcn/",
+   "kind": "workstream",
+   "what": "Checks each number in model-generated text against the source record it cites."
+  },
+  {
+   "id": "data-discoverability",
+   "title": "Data Discoverability",
+   "url": "https://worldbank.github.io/ai4data/docs/data-discoverability/",
+   "kind": "workstream",
+   "what": "Semantic (dense, sparse, hybrid) search for datasets; the @ai4data/search package."
+  },
+  {
+   "id": "data-use",
+   "title": "Monitoring of Data Use",
+   "url": "https://worldbank.github.io/ai4data/docs/data_use/",
+   "kind": "workstream",
+   "what": "NLP pipeline that finds mentions of datasets in reports and papers."
+  },
+  {
+   "id": "metadata-reviewer",
+   "title": "Metadata Reviewer",
+   "url": "https://worldbank.github.io/ai4data/docs/metadata-reviewer/overview",
+   "kind": "tool",
+   "what": "LLM agents that catch metadata errors and propose fixes."
+  },
+  {
+   "id": "anomaly-detection",
+   "title": "Anomaly Detection in Data",
+   "url": "https://worldbank.github.io/ai4data/docs/anomaly-detection/",
+   "kind": "workstream",
+   "what": "LLM explanations for anomalies flagged in indicator time series."
+  },
+  {
+   "id": "inclusive-ai",
+   "title": "Efficient and Inclusive AI Applications",
+   "url": "https://worldbank.github.io/ai4data/docs/inclusive-ai/",
+   "kind": "workstream",
+   "what": "Affordable AI for low- and middle-income countries, including low-resource languages."
+  },
+  {
+   "id": "ai4data-repo",
+   "title": "worldbank/ai4data repository",
+   "url": "https://github.com/worldbank/ai4data",
+   "kind": "repository",
+   "what": "The program's open tools, documentation and training."
+  },
+  {
+   "id": "nada",
+   "title": "NADA catalog",
+   "url": "https://nada.ihsn.org/",
+   "kind": "tool",
+   "what": "Open-source catalog for microdata, documents and geospatial data, with an API."
+  }
+ ],
+ "by_check": {
+  "C1": [
+   "ai4data-in-practice",
+   "nada"
+  ],
+  "C2": [
+   "cb-find",
+   "data-discoverability",
+   "cb-evaluate"
+  ],
+  "C3": [
+   "cb-find"
+  ],
+  "C4": [
+   "cb-trust"
+  ],
+  "C5": [
+   "cb-ask",
+   "inclusive-ai"
+  ],
+  "C6": [
+   "cb-monitor-use",
+   "data-use"
+  ],
+  "C7": [
+   "inclusive-ai",
+   "cb-ask",
+   "cb-evaluate",
+   "data-discoverability"
+  ],
+  "M1": [
+   "cb-standards",
+   "cb-understand"
+  ],
+  "M2": [
+   "metadata-reviewer",
+   "cb-understand"
+  ],
+  "M3": [
+   "metadata-reviewer"
+  ],
+  "M4": [
+   "cb-understand",
+   "cb-standards"
+  ],
+  "M5": [
+   "ai-ready-data",
+   "cb-standards",
+   "cb-understand"
+  ],
+  "Q1": [],
+  "Q2": [],
+  "Q3": [
+   "anomaly-detection",
+   "pcn"
+  ],
+  "Q4": [
+   "cb-understand"
+  ],
+  "Q5": [
+   "cb-trust",
+   "anomaly-detection"
+  ],
+  "Q6": [
+   "cb-trust"
+  ],
+  "Q7": [
+   "ai-ready-data",
+   "inclusive-ai",
+   "cb-understand"
+  ],
+  "A1": [
+   "cb-retrieve",
+   "nada"
+  ],
+  "A2": [
+   "cb-retrieve"
+  ],
+  "A3": [
+   "cb-retrieve"
+  ],
+  "G1": [
+   "mcp",
+   "cb-retrieve",
+   "cb-ask"
+  ],
+  "G2": [
+   "ai-ready-data"
+  ],
+  "G3": [
+   "cb-evaluate",
+   "pcn",
+   "cb-trust"
+  ],
+  "L1": [
+   "cb-trust"
+  ],
+  "L2": [],
+  "S1": [
+   "ai4data-framework",
+   "modern-nso"
+  ],
+  "S2": [],
+  "S3": [],
+  "S4": [
+   "cb-sustain"
+  ],
+  "S5": [],
+  "S6": [],
+  "S7": [
+   "modern-nso"
+  ],
+  "S8": [
+   "cb-govern"
+  ],
+  "S9": [
+   "cb-govern"
+  ],
+  "S10": [
+   "modern-nso",
+   "ai4data-in-practice"
+  ],
+  "S11": [],
+  "S12": [
+   "cb-sustain",
+   "ai4data-repo"
+  ],
+  "S13": [
+   "inclusive-ai",
+   "cb-ask",
+   "modern-nso"
+  ],
+  "S14": [
+   "inclusive-ai",
+   "cb-retrieve",
+   "modern-nso"
+  ],
+  "T1": [
+   "cb-standards",
+   "cb-understand"
+  ],
+  "T2": [
+   "cb-retrieve",
+   "cb-standards"
+  ],
+  "T3": [
+   "cb-retrieve",
+   "cb-standards"
+  ],
+  "T4": [
+   "cb-understand",
+   "cb-standards",
+   "metadata-reviewer"
+  ],
+  "T5": [
+   "nada",
+   "ai4data-in-practice"
+  ],
+  "I1": [
+   "ai4data-in-practice",
+   "modern-nso"
+  ],
+  "I2": [
+   "ai4data-in-practice"
+  ],
+  "I3": [
+   "ai4data-in-practice"
+  ]
+ }
+}

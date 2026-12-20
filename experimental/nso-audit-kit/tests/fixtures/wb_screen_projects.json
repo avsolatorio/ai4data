@@ -1,0 +1,5 @@
+{"query":"fixture: kit 1.3 project screen","transcription_note":"Made-up projects for the self-test.","projects":[
+{"id":"P2","project_name":"Digital Acceleration","status":"Active","closingdate":"12/31/2026 12:00:00 AM","pdo":"To increase access to broadband and digital public services","project_abstract":"(ii) government data management, sharing, and analytics"},
+{"id":"P3","project_name":"Feeder Roads","status":"Active","closingdate":"12/31/2028 12:00:00 AM","pdo":"To enhance all season road connectivity to agricultural market centers"},
+{"id":"P5","project_name":"Results for Jobs and Prices","status":"Active","closingdate":"6/30/2030 12:00:00 AM","pdo":"To improve the production and dissemination of official figures on jobs and prices, including household data collection and the national accounts"},
+{"id":"P6","project_name":"RGDP","status":"Pipeline"}]}

@@ -1,0 +1,21 @@
+{
+ "spec_version": "1.3",
+ "set_on": "2026-12-20",
+ "note": "Platform lifecycle table for T5. 'basis' says where the status comes from. Rows marked 'confirm' are the kit's reading and need a check against the vendor before they go in a report that leaves the team. Unknown platforms stay unknown.",
+ "platforms": [
+  {"match": "^NADA\\s*[1-4](\\.|$|\\s)", "name": "NADA 4.x or older", "status": "end_of_life", "replacement": "NADA 5", "basis": "kit 1.0 enums: NADA versions before 5 are end of life"},
+  {"match": "^NADA(\\s*5|\\s*$|\\s*\\(|$)", "name": "NADA 5", "status": "supported", "basis": "current NADA line, maintained by the World Bank and IHSN"},
+  {"match": "Nesstar", "name": "Nesstar", "status": "end_of_life", "replacement": "NADA 5 with the Metadata Editor", "basis": "kit 1.0 enums: Nesstar was discontinued"},
+  {"match": "DevInfo", "name": "DevInfo", "status": "end_of_life", "replacement": "an indicator platform such as Open SDG or .Stat Suite", "basis": "kit 1.0 enums: DevInfo is no longer maintained"},
+  {"match": "PHP/5|PHP 5", "name": "PHP 5", "status": "end_of_life", "basis": "kit 1.0 enums"},
+  {"match": "PHP/7|PHP 7", "name": "PHP 7", "status": "end_of_life", "basis": "kit 1.0 enums"},
+  {"match": "\\.Stat Suite|DotStat", "name": ".Stat Suite", "status": "supported", "basis": "open-source SDMX platform maintained by the SIS-CC; confirm the installed release"},
+  {"match": "Open SDG", "name": "Open SDG", "status": "supported", "basis": "maintained open-source SDG platform; confirm"},
+  {"match": "ArcGIS Hub", "name": "ArcGIS Hub", "status": "supported", "basis": "vendor-hosted service; support follows the vendor contract"},
+  {"match": "PxWeb", "name": "PxWeb", "status": "unknown", "basis": "record the version; confirm with Statistics Sweden's release notes"},
+  {"match": "CKAN", "name": "CKAN", "status": "unknown", "basis": "record the version; confirm against CKAN's supported releases"},
+  {"match": "Knoema|opendataforafrica", "name": "Knoema (Open Data for Africa)", "status": "unknown", "basis": "partner-hosted; confirm the service contract with the partner"},
+  {"match": "Drupal|WordPress|Joomla", "name": "content management system", "status": "unknown", "basis": "a website, not a data platform; S4 covers its health"}
+ ],
+ "data_roles": ["microdata_catalog", "indicator_platform", "sdmx_service", "sdg_portal", "gis", "dashboard", "nsdp", "open_data_portal"]
+}

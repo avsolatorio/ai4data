@@ -1,0 +1,33 @@
+{
+ "spec_version": "1.3",
+ "note": "Report views (kit 1.3). Each view is the same profile filtered by framework dimension; nothing is re-graded. The packet joins both tracks and adds an operational investment section built only from the findings and from checks I1, I2 and I3.",
+ "views": {
+  "full": {
+   "title": "Full audit",
+   "dimensions": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6"]
+  },
+  "technical": {
+   "title": "Technical assessment",
+   "audience": "AI for Data - Data for AI technical support",
+   "about": "Data assets, metadata, standards, machine access, AI access and the platforms that serve them: what the AI4Data support components can fix.",
+   "dimensions": ["1.4", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6"],
+   "hide_sections": [],
+   "other_view": "investment"
+  },
+  "investment": {
+   "title": "Investment and institutional readiness",
+   "audience": "Country team, operations and partners",
+   "about": "Strategy, law, skills, the statistics plan's cycle, and who finances statistics now: what decides whether technical fixes can be funded and kept up.",
+   "dimensions": ["1.1", "1.2", "1.3", "1.5", "1.6"],
+   "hide_sections": ["estate"],
+   "other_view": "technical"
+  },
+  "packet": {
+   "title": "Operational investment packet",
+   "audience": "Mission team and country team",
+   "about": "Both reports in one, with a section that lines up each gap with its support offer, the statistics plan's next planning point and the financing found.",
+   "dimensions": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6"],
+   "hide_sections": []
+  }
+ }
+}

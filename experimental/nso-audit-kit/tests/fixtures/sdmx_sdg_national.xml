@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <message:Header><message:ID>FIXTURE</message:ID><message:Test>true</message:Test><message:Prepared>2026-12-20T00:00:00Z</message:Prepared><message:Sender id="KIT"/></message:Header>
+  <message:Structures>
+    <structure:Codelists>
+      <structure:Codelist id="CL_ACTIVITY" agencyID="IAEG-SDGs" version="1.1"><common:Name xml:lang="en">Activity</common:Name><structure:Code id="ISIC4_A"><common:Name xml:lang="en">Agriculture</common:Name></structure:Code></structure:Codelist>
+      <structure:Codelist id="CL_OCCUPATION" agencyID="NSO-SDGs" version="1.0"><common:Name xml:lang="en">Occupation</common:Name><structure:Code id="ISCO08_1"><common:Name xml:lang="en">Managers</common:Name></structure:Code></structure:Codelist>
+    </structure:Codelists>
+    <structure:DataStructures>
+      <structure:DataStructure id="SDG" agencyID="NSO-SDGs" version="1.0">
+        <common:Name xml:lang="en">National SDG DSD</common:Name>
+        <structure:DataStructureComponents><structure:DimensionList id="DimensionDescriptor">
+          <structure:Dimension id="FREQ" position="1"/><structure:Dimension id="REPORTING_TYPE" position="2"/><structure:Dimension id="SERIES" position="3"/>
+          <structure:Dimension id="REF_AREA" position="4"/><structure:Dimension id="SEX" position="5"/><structure:Dimension id="AGE" position="6"/>
+          <structure:Dimension id="URBANISATION" position="7"/><structure:Dimension id="INCOME_WEALTH_QUANTILE" position="8"/><structure:Dimension id="EDUCATION_LEV" position="9"/>
+          <structure:Dimension id="OCCUPATION" position="10"/><structure:Dimension id="CUST_BREAKDOWN" position="11"/><structure:Dimension id="COMPOSITE_BREAKDOWN" position="12"/>
+          <structure:Dimension id="DISABILITY_STATUS" position="13"/><structure:Dimension id="ACTIVITY" position="14"/><structure:Dimension id="PRODUCT" position="15"/>
+          <structure:TimeDimension id="TIME_PERIOD" position="16"/>
+        </structure:DimensionList></structure:DataStructureComponents>
+      </structure:DataStructure>
+      <structure:DataStructure id="DSD_CPI" agencyID="NSO" version="1.0">
+        <common:Name xml:lang="en">National CPI</common:Name>
+        <structure:DataStructureComponents><structure:DimensionList id="DimensionDescriptor">
+          <structure:Dimension id="FREQ" position="1"/><structure:Dimension id="ITEM" position="2"/><structure:TimeDimension id="TIME_PERIOD" position="3"/>
+        </structure:DimensionList></structure:DataStructureComponents>
+      </structure:DataStructure>
+    </structure:DataStructures>
+  </message:Structures>
+</message:Structure>

@@ -1,0 +1,1667 @@
+{
+ "spec_version": "1.3",
+ "note": "Crosswalk from published AI-readiness frameworks to the kit's checks. coverage values: covered (checks answer it from public evidence), partly (checks see part of it; the rest is a mission question), not_covered (checkable but no check), mission (only the office can answer; see spec/mission_question_bank.json). Built 17 Dec 2026 from the sources named in source_read. Kit 1.2 (18 Dec 2026) adds checks_1_2 and coverage_1_2 on the items check C7 touches; an item without them is unchanged from 1.1. Kit 1.3 adds checks_1_3 and coverage_1_3 where the standards (T1 to T5) and investment (I1 to I3) checks see an item; coverage does not change, because these items still need the office's own documents.",
+ "coverage_values": [
+  "covered",
+  "partly",
+  "not_covered",
+  "mission"
+ ],
+ "frameworks": [
+  {
+   "id": "speed",
+   "name": "PARIS21 / TTAI AI Readiness SPEEDometer (SPEED), version 1.0",
+   "publisher": "PARIS21 with the Task Team on AI for Official Statistics",
+   "year": 2026,
+   "source_read": "https://www.paris21.org/sites/default/files/media/document/2026-04/ttai-self-assessment-methodology-report.pdf",
+   "how_it_assesses": "Self-assessment by the office over 8 to 10 weeks: 5 pillars, 28 indicators scored 2 to 10 from documentary and operational evidence, validated by the head of office.",
+   "use_in_audit": "Most Pillar I indicators need internal documents; the audit takes what is public and turns the rest into mission questions. Where the office has published SPEED results, record them (external_sources: paris21).",
+   "items": [
+    {
+     "id": "S.1",
+     "name": "National Digital and AI Strategy Alignment",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "S1",
+      "S2"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "S1",
+      "S2"
+     ],
+     "mission_questions": [],
+     "note": "Desk signal only; coordination minutes are internal."
+    },
+    {
+     "id": "S.2",
+     "name": "Legal and Regulatory Framework",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "S3"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S3"
+     ],
+     "mission_questions": [
+      "MQ08"
+     ],
+     "note": "The laws can be found; the office's analysis of their effect cannot."
+    },
+    {
+     "id": "S.3",
+     "name": "National Data Ecosystem and Partnerships",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "S6"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S6",
+      "S11",
+      "S12"
+     ],
+     "mission_questions": [
+      "MQ17"
+     ],
+     "checks_1_3": [
+      "S6",
+      "S11",
+      "S12",
+      "I3"
+     ],
+     "coverage_1_3": "partly"
+    },
+    {
+     "id": "S.4",
+     "name": "Sustainable Financing and Procurement",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "S5"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S5"
+     ],
+     "mission_questions": [
+      "MQ16"
+     ],
+     "note": "Procurement rules are a mission question.",
+     "checks_1_3": [
+      "S5",
+      "I1",
+      "I2",
+      "I3"
+     ],
+     "coverage_1_3": "partly"
+    },
+    {
+     "id": "P.1",
+     "name": "Legal Mandate for Data Access",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "S11"
+     ],
+     "mission_questions": [
+      "MQ07"
+     ],
+     "note": "S11 reads the law; whether data holders comply is asked at the mission."
+    },
+    {
+     "id": "P.2",
+     "name": "Formal Data-Sharing Agreements",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S11"
+     ],
+     "mission_questions": [
+      "MQ07"
+     ],
+     "note": "Only agreements the office lists publicly can be seen."
+    },
+    {
+     "id": "P.3",
+     "name": "Institutional Data and AI Strategy",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "S1"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "S1",
+      "S8"
+     ],
+     "mission_questions": [
+      "MQ03"
+     ]
+    },
+    {
+     "id": "P.4",
+     "name": "AI Governance and Ethics Committee",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S8"
+     ],
+     "mission_questions": [
+      "MQ01"
+     ],
+     "note": "S8 finds a body's terms of reference; whether it meets is asked."
+    },
+    {
+     "id": "P.5",
+     "name": "Ethics-by-Design Process (DPIA)",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S8"
+     ],
+     "mission_questions": [
+      "MQ01"
+     ],
+     "note": "A published DPIA template or procedure counts; use in practice is asked."
+    },
+    {
+     "id": "P.6",
+     "name": "AI Algorithm and Model Register",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S9"
+     ],
+     "mission_questions": [
+      "MQ02"
+     ],
+     "note": "S9 finds a public register (SPEED level 10); the internal register is asked."
+    },
+    {
+     "id": "E.1",
+     "name": "Foundational Data and AI Literacy",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "S7"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S7"
+     ],
+     "mission_questions": [
+      "MQ10"
+     ]
+    },
+    {
+     "id": "E.2",
+     "name": "Data Science Competency Framework",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "S7"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S7"
+     ],
+     "mission_questions": [
+      "MQ10"
+     ],
+     "note": "Job adverts are the only public signal."
+    },
+    {
+     "id": "E.3",
+     "name": "Knowledge Sharing and Communities of Practice",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S12"
+     ],
+     "mission_questions": [
+      "MQ11"
+     ]
+    },
+    {
+     "id": "E.4",
+     "name": "Leadership and Culture of Innovation",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "mission",
+     "checks_1_1": [],
+     "mission_questions": [
+      "MQ12"
+     ],
+     "note": "Not checkable from public evidence."
+    },
+    {
+     "id": "En.1",
+     "name": "Data Governance and Stewardship",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S8"
+     ],
+     "mission_questions": [
+      "MQ20"
+     ]
+    },
+    {
+     "id": "En.2",
+     "name": "Metadata and Data Standards (FAIR)",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "M1",
+      "M2",
+      "M4",
+      "C3",
+      "C4",
+      "A1"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "M1",
+      "M2",
+      "M4",
+      "C3",
+      "C4",
+      "A1"
+     ],
+     "mission_questions": [],
+     "checks_1_3": [
+      "M1",
+      "M2",
+      "M4",
+      "C3",
+      "C4",
+      "A1",
+      "T1",
+      "T3",
+      "T4"
+     ],
+     "coverage_1_3": "covered"
+    },
+    {
+     "id": "En.3",
+     "name": "Automated Data Quality Monitoring",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "Q5"
+     ],
+     "mission_questions": [
+      "MQ18"
+     ],
+     "note": "Q5 sees published quality reports and status flags, not the production checks behind them."
+    },
+    {
+     "id": "En.4",
+     "name": "Data Versioning and Lineage Tracking",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "Q4"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "Q4",
+      "Q6"
+     ],
+     "mission_questions": [
+      "MQ19"
+     ],
+     "note": "Public versions and change logs only; internal lineage is asked."
+    },
+    {
+     "id": "En.5",
+     "name": "Data Security and Privacy Controls",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "S4"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S4"
+     ],
+     "mission_questions": [
+      "MQ14"
+     ]
+    },
+    {
+     "id": "En.6",
+     "name": "Open Data and Dissemination Platform",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "C1",
+      "C2",
+      "A1",
+      "A2",
+      "A3",
+      "L1",
+      "G1"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "C1",
+      "C2",
+      "C5",
+      "C6",
+      "A1",
+      "A2",
+      "A3",
+      "L1",
+      "G1"
+     ],
+     "coverage_1_2": "covered",
+     "checks_1_2": [
+      "C1",
+      "C2",
+      "C5",
+      "C6",
+      "C7",
+      "A1",
+      "A2",
+      "A3",
+      "G1",
+      "L1",
+      "S13",
+      "S14"
+     ],
+     "mission_questions": [],
+     "note": "ODIN is also pulled as an external score."
+    },
+    {
+     "id": "En.7",
+     "name": "GPU and Compute Acceleration Readiness",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "mission",
+     "checks_1_1": [],
+     "mission_questions": [
+      "MQ13"
+     ]
+    },
+    {
+     "id": "En.8",
+     "name": "Digital Sovereignty and Data Localisation Controls",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "mission",
+     "checks_1_1": [],
+     "mission_questions": [
+      "MQ09"
+     ]
+    },
+    {
+     "id": "En.9",
+     "name": "AI Infrastructure Cost Monitoring and Optimisation",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "mission",
+     "checks_1_1": [],
+     "mission_questions": [
+      "MQ13"
+     ]
+    },
+    {
+     "id": "En.10",
+     "name": "Infrastructure Resilience and Redundancy",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "S4"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S4"
+     ],
+     "mission_questions": [
+      "MQ14"
+     ],
+     "note": "Response time and broken links only.",
+     "checks_1_3": [
+      "S4",
+      "T5"
+     ],
+     "coverage_1_3": "partly"
+    },
+    {
+     "id": "D.1",
+     "name": "Use Case Prioritisation Process",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S10"
+     ],
+     "mission_questions": [
+      "MQ04"
+     ]
+    },
+    {
+     "id": "D.2",
+     "name": "AI Project Justification",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "mission",
+     "checks_1_1": [],
+     "mission_questions": [
+      "MQ04"
+     ]
+    },
+    {
+     "id": "D.3",
+     "name": "Pilot-to-Production Pathway",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S10"
+     ],
+     "mission_questions": [
+      "MQ05"
+     ],
+     "note": "S10 separates pilots from production uses."
+    },
+    {
+     "id": "D.4",
+     "name": "Value Tracking and Performance Metrics",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "C6"
+     ],
+     "mission_questions": [
+      "MQ06",
+      "MQ21"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ccsa",
+   "name": "CCSA, AI-Ready Official Statistics (UNSC 57 background paper), recommendations R.1 to R.39",
+   "publisher": "Committee for the Coordination of Statistical Activities",
+   "year": 2026,
+   "source_read": "https://unstats.un.org/UNSDWebsite/statcom/session_57/documents/BG-5h-CCSA_AI_Readiness_Official_Statistics_v2-E.pdf",
+   "how_it_assesses": "Recommendations, not a scored instrument. The WBG framework's questions map to them.",
+   "use_in_audit": "Most dissemination recommendations (R.1 to R.23) are visible on public pages; skills, infrastructure and partnership ones mostly are not.",
+   "items": [
+    {
+     "id": "R.1",
+     "name": "Standards-based metadata with a web-ready subset mapped to catalog profiles",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "M1",
+      "C3"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "M1",
+      "C3"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "R.2",
+     "name": "Standard taxonomies; versioned code lists through stable APIs",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "M4"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "M4",
+      "Q6"
+     ],
+     "coverage_1_2": "partly",
+     "checks_1_2": [
+      "M4",
+      "M5",
+      "Q6"
+     ],
+     "mission_questions": [],
+     "checks_1_3": [
+      "M4",
+      "M5",
+      "Q6",
+      "T3",
+      "T4"
+     ],
+     "coverage_1_3": "partly"
+    },
+    {
+     "id": "R.3",
+     "name": "Machine-readable metadata with persistent ids, licensing and provenance",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "M1",
+      "C4",
+      "L1"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "M1",
+      "C4",
+      "L1"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "R.4",
+     "name": "Versioned metadata with changelogs and deprecation notices",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "Q6"
+     ],
+     "mission_questions": [
+      "MQ19"
+     ]
+    },
+    {
+     "id": "R.5",
+     "name": "Metadata quality criteria and workflows",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "M2",
+      "M3"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "M2",
+      "M3"
+     ],
+     "mission_questions": [
+      "MQ20"
+     ]
+    },
+    {
+     "id": "R.6",
+     "name": "Co-develop open-source metadata quality tools",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S12"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "R.7",
+     "name": "Anomaly-detection pipelines with human review",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "mission",
+     "checks_1_1": [],
+     "mission_questions": [
+      "MQ18"
+     ]
+    },
+    {
+     "id": "R.8",
+     "name": "Fix errors and annotate outliers, exposed in APIs and charts",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "Q5"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "R.9",
+     "name": "Quality checks on microdata",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "mission",
+     "checks_1_1": [],
+     "mission_questions": [
+      "MQ18"
+     ]
+    },
+    {
+     "id": "R.10",
+     "name": "Quality checks on geospatial data",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "mission",
+     "checks_1_1": [],
+     "coverage_1_2": "partly",
+     "checks_1_2": [
+      "M5"
+     ],
+     "mission_questions": [
+      "MQ18",
+      "MQ26"
+     ],
+     "note": "M5 sees whether boundaries and area codes are published and join; quality checks on the geodata are a mission question."
+    },
+    {
+     "id": "R.11",
+     "name": "Machine-readable quality information and known limitations",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "Q5"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "R.12",
+     "name": "AI-aware data quality metrics",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "mission",
+     "checks_1_1": [],
+     "mission_questions": [
+      "MQ06"
+     ]
+    },
+    {
+     "id": "R.13",
+     "name": "Governance for AI-assisted statistics, model documentation, bias checks",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S8",
+      "S9"
+     ],
+     "mission_questions": [
+      "MQ01"
+     ]
+    },
+    {
+     "id": "R.14",
+     "name": "Quality assurance framework updated for AI-assisted processes",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "mission",
+     "checks_1_1": [],
+     "mission_questions": [
+      "MQ01"
+     ]
+    },
+    {
+     "id": "R.15",
+     "name": "Open access under permissive licences shown on dataset and API pages",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "L1"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "L1"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "R.16",
+     "name": "Licensing and attribution guidance, citation formats",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "L1",
+      "C4"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "L1",
+      "C4"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "R.17",
+     "name": "Full metadata through documented APIs",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "A1",
+      "A3",
+      "M1"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "A1",
+      "A3",
+      "M1"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "R.18",
+     "name": "HTML catalog pages and JSON/JSON-LD with provenance, versions, licences",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "C3",
+      "C4"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "C3",
+      "C4",
+      "Q6"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "R.19",
+     "name": "Semantic search in the catalog, by UI and API",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "C2"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "C2"
+     ],
+     "coverage_1_2": "partly",
+     "checks_1_2": [
+      "C2",
+      "C7"
+     ],
+     "mission_questions": [
+      "MQ24"
+     ],
+     "note": "C2 measures whether search finds the right record, not how it works; C7 measures it in the national languages."
+    },
+    {
+     "id": "R.20",
+     "name": "Chatbots only with guardrails and a published ethical framework",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "G1"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "G1",
+      "S8",
+      "S9"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "R.21",
+     "name": "Publish eligible datasets in reputable data commons",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "not_covered",
+     "checks_1_1": [],
+     "mission_questions": [],
+     "note": "Checkable from public evidence; not added in 1.1 (candidate for a later version)."
+    },
+    {
+     "id": "R.22",
+     "name": "Versioned APIs, bulk downloads and sample code",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "A1",
+      "A2",
+      "A3"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "A1",
+      "A2",
+      "A3",
+      "Q6"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "R.23",
+     "name": "Machine-readable release calendar, update notifications, change logs",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "Q1"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "Q1",
+      "Q6"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "R.24",
+     "name": "Managed APIs, data catalogs, pipeline observability",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "A1",
+      "C1"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "A1",
+      "C1"
+     ],
+     "mission_questions": [],
+     "note": "Observability is internal."
+    },
+    {
+     "id": "R.25",
+     "name": "Secure cloud or hybrid architecture",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "mission",
+     "checks_1_1": [],
+     "mission_questions": [
+      "MQ09",
+      "MQ13"
+     ]
+    },
+    {
+     "id": "R.26",
+     "name": "Sandboxes and staging environments",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "mission",
+     "checks_1_1": [],
+     "mission_questions": [
+      "MQ15"
+     ]
+    },
+    {
+     "id": "R.27",
+     "name": "Open-source, vendor-neutral designs for sustainability",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "S4"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S4",
+      "S12"
+     ],
+     "mission_questions": [
+      "MQ16"
+     ]
+    },
+    {
+     "id": "R.28",
+     "name": "Reskilling and targeted recruitment",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "S7"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S7"
+     ],
+     "mission_questions": [
+      "MQ10"
+     ]
+    },
+    {
+     "id": "R.29",
+     "name": "Multidisciplinary teams for AI-ready data products",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "S7"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S7"
+     ],
+     "mission_questions": [
+      "MQ10"
+     ]
+    },
+    {
+     "id": "R.30",
+     "name": "Co-develop shared open-source tools",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "S12"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "R.31",
+     "name": "Regional and international forums",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "S6"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S6"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "R.32",
+     "name": "Reference implementations and validation tests for metadata standards",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S12"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "R.33",
+     "name": "Joint pilots on semantic discoverability",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S10"
+     ],
+     "mission_questions": [
+      "MQ17"
+     ]
+    },
+    {
+     "id": "R.34",
+     "name": "Share case studies and code in common repositories",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "S10",
+      "S12"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "R.35",
+     "name": "Attribution and provenance terms with redistributors",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "L1"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "L1"
+     ],
+     "mission_questions": [
+      "MQ23",
+      "MQ22"
+     ]
+    },
+    {
+     "id": "R.36",
+     "name": "Correct misuse publicly; reporting channels",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "Q5"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "R.37",
+     "name": "Working groups or MOUs with aggregators, search engines, AI assistants",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "G2",
+      "G3"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "G2",
+      "G3"
+     ],
+     "mission_questions": [
+      "MQ22"
+     ]
+    },
+    {
+     "id": "R.38",
+     "name": "Technical exchanges on MCP and API harmonisation",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "G1"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "G1"
+     ],
+     "mission_questions": [
+      "MQ21"
+     ]
+    },
+    {
+     "id": "R.39",
+     "name": "Advocate for affordable tooling and API pricing",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "mission",
+     "checks_1_1": [],
+     "mission_questions": [
+      "MQ16"
+     ],
+     "note": "An advocacy recommendation; at most a mission topic."
+    }
+   ]
+  },
+  {
+   "id": "ai4data_ai_ready_data",
+   "name": "AI4Data AI-ready data framework (FAIR plus Trustworthy and Inclusive)",
+   "publisher": "World Bank AI for Data - Data for AI program",
+   "year": 2026,
+   "source_read": "https://worldbank.github.io/ai4data/docs/ai-ready-framework",
+   "how_it_assesses": "Definition of AI-ready data in six dimensions with foundational, GenAI and training attributes.",
+   "use_in_audit": "Pillar II checks map one to one.",
+   "items": [
+    {
+     "id": "Findable",
+     "name": "Can AI find the right data?",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "C2",
+      "C3",
+      "C4",
+      "M2"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "C2",
+      "C3",
+      "C4",
+      "M2"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "Accessible",
+     "name": "Can AI retrieve it, with context?",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "A1",
+      "A2",
+      "L1",
+      "G1",
+      "G2"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "A1",
+      "A2",
+      "L1",
+      "G1",
+      "G2"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "Interoperable",
+     "name": "Can AI combine and interpret it?",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "M1",
+      "M4",
+      "A3"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "M1",
+      "M4",
+      "A3"
+     ],
+     "coverage_1_2": "covered",
+     "checks_1_2": [
+      "M1",
+      "M4",
+      "M5",
+      "A3"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "Reusable",
+     "name": "Is it documented well enough to reuse?",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "M2",
+      "L1",
+      "L2",
+      "Q4"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "M2",
+      "L1",
+      "L2",
+      "Q4"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "Trustworthy",
+     "name": "Can answers be traced and verified?",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "Q3",
+      "Q4",
+      "G3"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "G3",
+      "S9"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "Inclusive",
+     "name": "Does it work across languages and countries?",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "C5"
+     ],
+     "coverage_1_2": "partly",
+     "checks_1_2": [
+      "C5",
+      "C7",
+      "Q7",
+      "S13",
+      "S14"
+     ],
+     "mission_questions": [
+      "MQ24",
+      "MQ25",
+      "MQ27"
+     ],
+     "note": "Languages (C5 offer, C7 search), breakdowns by group and area (Q7), accessibility (S13) and slow connections (S14); representativeness of the data needs a deep dive."
+    }
+   ]
+  },
+  {
+   "id": "ai4data_cookbook",
+   "name": "AI4Data AI-ready dissemination cookbook self-assessment (9 chapters)",
+   "publisher": "World Bank AI for Data - Data for AI program",
+   "year": 2026,
+   "source_read": "https://worldbank.github.io/ai4data/cookbook/ai-ready-dissemination/start-here",
+   "how_it_assesses": "Five-minute self-assessment, one question per chapter, levels Not yet, Foundational, AI-ready, AI-native.",
+   "use_in_audit": "The audit gives an outside view of the same nine chapters; findings can point the office to the chapter to read first.",
+   "items": [
+    {
+     "id": "1 Find",
+     "name": "How complete and visible is catalog metadata?",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "C2",
+      "C3",
+      "C4"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "C2",
+      "C3",
+      "C4"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "2 Retrieve",
+     "name": "How can software obtain the data?",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "A1",
+      "A2",
+      "A3",
+      "G1"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "A1",
+      "A2",
+      "A3",
+      "G1"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "3 Understand",
+     "name": "How is the meaning of each series documented?",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "M2",
+      "M4",
+      "Q4"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "M2",
+      "M4",
+      "Q4"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "4 Ask",
+     "name": "How do users ask for statistics?",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "G1",
+      "C2"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "G1",
+      "C2",
+      "C5"
+     ],
+     "coverage_1_2": "covered",
+     "checks_1_2": [
+      "C2",
+      "C5",
+      "C7",
+      "G1"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "5 Trust",
+     "name": "How are source and freshness shown?",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "C4",
+      "L1",
+      "Q4",
+      "G3"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "C4",
+      "L1",
+      "Q4",
+      "Q5",
+      "Q6",
+      "G3"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "6 Evaluate",
+     "name": "How do you measure whether search and answers work?",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "C2",
+      "G3"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "C2",
+      "G3"
+     ],
+     "coverage_1_2": "partly",
+     "checks_1_2": [
+      "C2",
+      "C7",
+      "G3"
+     ],
+     "mission_questions": [
+      "MQ06"
+     ],
+     "note": "The audit runs its own tests; the office's own evaluation is asked."
+    },
+    {
+     "id": "7 Monitor use",
+     "name": "How do you track use of your data?",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "C6"
+     ],
+     "mission_questions": [
+      "MQ21"
+     ]
+    },
+    {
+     "id": "8 Govern",
+     "name": "How is AI use governed?",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "S8",
+      "S9"
+     ],
+     "mission_questions": [
+      "MQ01",
+      "MQ02"
+     ]
+    },
+    {
+     "id": "9 Sustain",
+     "name": "How maintainable is the system?",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "S4"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S4",
+      "S12"
+     ],
+     "mission_questions": [
+      "MQ14",
+      "MQ16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oxford_insights",
+   "name": "Oxford Insights Government AI Readiness Index (methodology, May 2026)",
+   "publisher": "Oxford Insights",
+   "year": 2026,
+   "source_read": "https://oxfordinsights.com/wp-content/uploads/2026/05/Methodology-Report-2025-1.pdf",
+   "how_it_assesses": "National index, 6 pillars, desk research and third-party data. Scores the government, not the statistics office.",
+   "use_in_audit": "Context only: pulled as an external score; only the items below touch the office.",
+   "items": [
+    {
+     "id": "National AI Strategy",
+     "name": "Policy Capacity: national AI strategy and its updates",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "S2"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "S2"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "Data protection regulation",
+     "name": "Governance: data protection law and authority",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "S3"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "S3"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "AI Ethics Principles published",
+     "name": "Governance: national AI ethics principles",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "S2"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S2",
+      "S8"
+     ],
+     "mission_questions": [],
+     "note": "Oxford scores the government; S8 looks for the office's own principles."
+    },
+    {
+     "id": "Open Data portal",
+     "name": "AI Infrastructure / Data Quality: national open data portal",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "C1"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "C1"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "Data governance policy for public administration",
+     "name": "Public Sector Adoption: government data governance policy",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S8"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "Algorithmic transparency",
+     "name": "Governance: legal right to algorithmic transparency",
+     "coverage_1_0": "not_covered",
+     "checks_1_0": [],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S9"
+     ],
+     "mission_questions": [],
+     "note": "S9 checks the national register, if any, for the office's entries."
+    }
+   ]
+  },
+  {
+   "id": "imf_statgpt",
+   "name": "IMF, StatGPT: AI for Official Statistics (departmental paper, March 2026)",
+   "publisher": "IMF",
+   "year": 2026,
+   "source_read": "https://www.imf.org/-/media/files/publications/dp/2026/english/saiosea.pdf.md",
+   "how_it_assesses": "Not a scored instrument: three steps for AI-ready data (APIs, data models and metadata, ownership).",
+   "use_in_audit": "Covered by the API and metadata checks.",
+   "items": [
+    {
+     "id": "Open data and APIs",
+     "name": "Robust APIs with structured queries by indicator, geography and period",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "A1",
+      "A3"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "A1",
+      "A3"
+     ],
+     "coverage_1_2": "covered",
+     "checks_1_2": [
+      "M5",
+      "Q7",
+      "A1",
+      "A3"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "AI-ready data models and metadata",
+     "name": "SDMX structures; complete, precise, harmonised metadata",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "M1",
+      "M2",
+      "M4"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "M1",
+      "M2",
+      "M4"
+     ],
+     "mission_questions": [],
+     "checks_1_3": [
+      "M1",
+      "M2",
+      "M4",
+      "T3"
+     ],
+     "coverage_1_3": "covered"
+    },
+    {
+     "id": "Data governance and ownership",
+     "name": "Ownership embedded in metadata and API design",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "C4",
+      "L1"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "C4",
+      "L1",
+      "Q6"
+     ],
+     "mission_questions": []
+    }
+   ]
+  },
+  {
+   "id": "unece_hlgmos",
+   "name": "UNECE HLG-MOS, Generative AI for Official Statistics (2025)",
+   "publisher": "UNECE High-Level Group for the Modernisation of Official Statistics",
+   "year": 2025,
+   "source_read": "https://unstats.un.org/bigdata/events/2025/ai-data-science/webinar2/presentations/Vytas and Olivier -  HLG-MOS on Generative AI _UNSD.pdf",
+   "how_it_assesses": "Building blocks and risk areas for GenAI adoption, not a scored instrument.",
+   "use_in_audit": "Read from the UNSD webinar slides only: the network refused unece.org for the full report on 17 Dec 2026. Recheck against the report.",
+   "items": [
+    {
+     "id": "Governance and ethics",
+     "name": "Balance innovation and compliance; ethics as stewardship",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "S1"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "S1",
+      "S8"
+     ],
+     "mission_questions": [
+      "MQ01"
+     ]
+    },
+    {
+     "id": "Skills",
+     "name": "AI literacy and proficiency",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "S7"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S7"
+     ],
+     "mission_questions": [
+      "MQ10"
+     ]
+    },
+    {
+     "id": "Technology and data",
+     "name": "Unstructured data; making data AI-ready; architecture",
+     "coverage_1_0": "covered",
+     "checks_1_0": [
+      "M1",
+      "M2",
+      "A1",
+      "G1"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "M1",
+      "M2",
+      "A1",
+      "G1"
+     ],
+     "mission_questions": [
+      "MQ13"
+     ]
+    },
+    {
+     "id": "Reliability, traceability and transparency",
+     "name": "Risk area",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "G3",
+      "Q4"
+     ],
+     "coverage_1_1": "covered",
+     "checks_1_1": [
+      "G3",
+      "Q4",
+      "Q6",
+      "S9"
+     ],
+     "mission_questions": []
+    },
+    {
+     "id": "Robustness, security and safety",
+     "name": "Risk area",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "S4"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "S4"
+     ],
+     "mission_questions": [
+      "MQ14"
+     ]
+    },
+    {
+     "id": "Sharing",
+     "name": "Openness of metadata and code versus sovereignty",
+     "coverage_1_0": "partly",
+     "checks_1_0": [
+      "L1"
+     ],
+     "coverage_1_1": "partly",
+     "checks_1_1": [
+      "L1",
+      "S12"
+     ],
+     "mission_questions": [
+      "MQ09"
+     ]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "id": "wbg_framework",
+   "name": "WBG AI-Readiness Assessment Framework for NSOs",
+   "source_read": "https://worldbank.github.io/ai4data/assessment-framework/",
+   "relation": "The kit's 12 dimensions. The page is public (2 pillars, 12 dimensions, 69 questions plus a gateway question, levels A to D). See docs/CROSSWALK.md for checks per dimension."
+  },
+  {
+   "id": "paris21_framework",
+   "name": "PARIS21, Towards AI-Ready National Statistical Offices (Dec 2025)",
+   "source_read": "https://www.paris21.org/sites/default/files/media/document/2025-12/ai-readiness-nso-framework.pdf",
+   "relation": "The conceptual framework SPEED operationalises; covered through the SPEED indicators."
+  },
+  {
+   "id": "spi",
+   "name": "World Bank Statistical Performance Indicators",
+   "relation": "Pulled as an external score (spec/external_sources.json)."
+  },
+  {
+   "id": "odin",
+   "name": "Open Data Watch ODIN",
+   "relation": "Pulled as an external score (spec/external_sources.json)."
+  },
+  {
+   "id": "oecd_ourdata",
+   "name": "OECD OURdata Index",
+   "relation": "Not mapped: its pages did not give the criteria when read on 17 Dec 2026. Recheck before a later version."
+  }
+ ]
+}
